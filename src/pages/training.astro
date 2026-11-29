@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import Icon from "../components/Icon.astro";
-import { site, trainingTopics } from "../data/site";
+import { site, trainingTopics, volunteerTraining } from "../data/site";
 import { withBase } from "../utils/paths";
 
 const trainingFlow = [
@@ -27,9 +27,9 @@ const trainingFlow = [
 <BaseLayout title="Training" description="Narcan/opioid overdose response, CPR, and peer support training available by request for groups, organizations, and communities.">
   <PageHero
     title="Harm reduction and peer-support training"
-    text="Groups, organizations and communities can request training from Safe Journey Sanctum."
+    text="We offer training by request for groups, organizations and communities."
     image="/assets/blog/dale-patrick.jpg"
-    imageAlt="SJS outreach moment with harm-reduction education"
+    imageAlt="A visitor and an SJS volunteer at the harm reduction table"
     imagePosition="center 35%"
   />
 
@@ -48,7 +48,10 @@ const trainingFlow = [
   </section>
 
   <section class="section">
-    <div class="site-container section-heading"><h2>Volunteer preparation</h2></div>
+    <div class="site-container section-heading">
+      <h2>Volunteer preparation</h2>
+      <p>{volunteerTraining}</p>
+    </div>
     <div class="site-container card-grid">
       {
         trainingFlow.map((step) => (

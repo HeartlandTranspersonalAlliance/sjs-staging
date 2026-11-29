@@ -4,7 +4,7 @@ import PageHero from "../components/PageHero.astro";
 import Icon from "../components/Icon.astro";
 import Button from "../components/ui/Button.astro";
 import Card from "../components/ui/Card.astro";
-import { site, trainingTopics } from "../data/site";
+import { site, trainingTopics, volunteerBackgroundCheck, volunteerTraining } from "../data/site";
 
 const roles = [
   { icon: "heart", title: "Peer support volunteers" },
@@ -27,7 +27,7 @@ const trainingFlow = [
   {
     icon: "clipboard",
     title: "Onboarding",
-    text: "Learn your role, what you’re expected to do, the limits of confidentiality and how we work with event teams."
+    text: "Learn what you can handle on a shift, what you should keep private, and when to call another team."
   },
   {
     icon: "message",
@@ -37,7 +37,7 @@ const trainingFlow = [
   {
     icon: "map",
     title: "At the event",
-    text: "At the briefing, review shift duties, supplies, breaks and how to call for help. After the event, meet to review how it went."
+    text: "At the briefing, we’ll go over shift duties, supplies, breaks and how to call for help. We’ll meet afterward to talk about how it went."
   }
 ];
 ---
@@ -54,16 +54,17 @@ const trainingFlow = [
       <div class="prose">
         <h2>What volunteers do</h2>
         <p>
-          Volunteers staff a quiet sanctuary where guests can rest, have water, talk or draw. Depending on your role and training, you might also help with education, supplies or event logistics.
+          On a sanctuary shift, you might sit with someone who’s overwhelmed, bring them water or give them room to rest or draw. You can also help answer harm reduction questions, manage supplies or work with event staff.
         </p>
         <p>
-          During shifts, volunteers listen without giving advice and bring in medical or security staff when needed. Between events, volunteers can help with outreach, fundraising, training, supplies, documentation or logistics.
+          Listen without giving advice, and bring in medical or security staff when a guest needs more help. Between events, you can help with outreach, fundraising, training or documentation.
         </p>
         <h3>Before you apply</h3>
         <ul class="content-list">
           <li>You must be 21 or older.</li>
           <li>A typical shift lasts six to eight hours.</li>
-          <li>Volunteers complete a two-hour structured training course.</li>
+          <li>{volunteerTraining}</li>
+          <li>{volunteerBackgroundCheck}</li>
         </ul>
         <Button variant="primary" href={site.forms.volunteer}>Open volunteer application</Button>
       </div>

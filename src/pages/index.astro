@@ -18,7 +18,7 @@ const posts = (await getCollection("news"))
       <div class="centered-copy">
         <p class="eyebrow">Peer support at Midwest events</p>
         <h1>Help us care for people at events</h1>
-        <p class="lede">Our volunteers offer a quiet place and someone to listen at festivals, concerts and community events. We support people in nonordinary states, share harm reduction information and work with event medical and security teams when guests need more help.</p>
+        <p class="lede">We set up a quiet space at festivals, concerts and community events. If the crowd feels like too much or you’re navigating a nonordinary state, you can sit with us for a while.</p>
         <div class="button-row" role="group" aria-label="Primary actions">
           <Button variant="amber" href="/volunteer/">Volunteer with SJS</Button>
           <Button variant="ghost" href="/organizers/">Bring SJS to your event</Button>
@@ -37,7 +37,7 @@ const posts = (await getCollection("news"))
         <div>
           <p class="eyebrow">What you can count on</p>
           <h2 id="commitment-announcement-title">Our commitment to you</h2>
-          <p>Free support for guests, clear coordination with organizers, and care for the volunteers who make the sanctuary possible.</p>
+          <p>We don’t charge guests for support or supplies. We plan with event teams before doors open and make sure volunteers know where to turn for backup.</p>
         </div>
         <Button variant="ghost" href={commitmentPath}>Read our commitments</Button>
       </div>
@@ -47,7 +47,7 @@ const posts = (await getCollection("news"))
     <div class="site-container split-grid">
       <div class="centered-copy">
         <h2>What to expect at the sanctuary</h2>
-        <p class="lede">Volunteers listen without judgment and ask what would help. You can take a break from the crowd or ask about harm reduction supplies. We offer peer support; medical care and therapy are outside our role.</p>
+        <p class="lede">You can sit quietly, talk with a volunteer or ask for free earplugs if we have them. You don’t have to explain why you came in. We offer peer support and can help you reach event medical staff if you need care.</p>
         <Button variant="ghost" href="/model/">See how we work</Button>
       </div>
       <dl class="principles centered-copy">{carePrinciples.map(principle => <div><dt>{principle.title}</dt><dd>{principle.text}</dd></div>)}</dl>
@@ -57,11 +57,11 @@ const posts = (await getCollection("news"))
     <div class="site-container split-grid">
       <div>
         <p class="eyebrow">Join the team</p>
-        <h2 id="join-title">There’s a role for you</h2>
+        <h2 id="join-title">Help at an event or between festivals</h2>
       </div>
       <div class="prose">
-        <p>You don’t need to be a therapist or medical professional. We need people who listen, respect boundaries and ask for backup. You can also help with supplies, logistics, outreach or training between events.</p>
-        <p>Apply through Heartland Transpersonal Alliance and select Safe Journey Sanctum. Volunteers complete onboarding and practice before taking a shift.</p>
+        <p>You don’t need a clinical background. If you’d rather work behind the scenes, you can help keep supplies stocked, plan events or support outreach and training.</p>
+        <p>Select Safe Journey Sanctum on the Heartland Transpersonal Alliance application. We’ll help you get oriented and practice before your first shift.</p>
         <Button variant="amber" href={site.forms.volunteer}>Open volunteer application</Button>
       </div>
     </div>

@@ -110,3 +110,23 @@ test('commitment announcement and audience deep links work', async ({ page }) =>
   await page.goto(route + '#organizers');
   await expect(page.locator('#organizers:target h2')).toBeInViewport();
 });
+
+test('organizers and volunteers can find the current policies', async ({ page }) => {
+  await page.goto(base + 'organizers/');
+  await expect(page.locator('main').getByText(/SJS is insured\./)).toBeVisible();
+
+  await page.goto(base + 'volunteer/');
+  const training = page.getByText(/two-hour training course developed by Dr\. Christine Ziemer/);
+  await expect(training).toBeVisible();
+  const screening = page.getByText(/Starting in 2027, everyone joining the SJS volunteer team/);
+  await expect(screening).toContainText('We pay for the check.');
+  await expect(screening).toContainText('If you work in social work and have recently passed a background check');
+
+  await page.goto(base + 'training/');
+  await expect(training).toBeVisible();
+
+  await page.goto(base + 'faq/#volunteering-and-training');
+  const question = page.getByText('Do I need a background check to volunteer?', { exact: true });
+  await question.click();
+  await expect(screening).toBeVisible();
+});

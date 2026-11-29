@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import Icon from "../components/Icon.astro";
-import { eventServices, site } from "../data/site";
+import { eventServices, site, sjsInsurance } from "../data/site";
 import { withBase } from "../utils/paths";
 
 const setupNeeds = [
@@ -26,7 +26,7 @@ const boundaries = [
   "We offer peer support, grounding and harm-reduction education. We share supplies when stocked and connect guests with other event teams when needed.",
   "Fentanyl reagent testing is an additional service. We plan it with organizers based on event approval, local requirements, staffing and supplies.",
   "We do not diagnose or treat medical conditions, provide psychotherapy, or act as security or law enforcement.",
-  "If a guest may be medically unsafe, event medical or emergency response should be contacted first."
+  "If a guest may need medical care, contact event medical staff or emergency services first."
 ];
 
 ---
@@ -43,7 +43,7 @@ const boundaries = [
       <div class="prose">
         <h2>Plan with us before doors open</h2>
         <p>
-          Before the event, agree on who handles each kind of request, how teams contact each other and when to call for help. That makes it easier to respond promptly and avoid sending two teams to the same call.
+          We’ll agree with your team on who responds to which calls, the best way to reach each other, and when to bring in another team. {sjsInsurance}
         </p>
       </div>
       <a class="button button-primary" href={site.forms.partnership}>Email about your event</a>
@@ -91,11 +91,11 @@ const boundaries = [
   <section class="section-tight battle-card">
     <div class="site-container split-grid">
       <div>
-        <h2>How the services fit together</h2>
+        <h2>Planning sanctuary coverage</h2>
       </div>
       <div class="prose">
         <p>
-          See what it takes to run a sanctuary alongside your event’s other services.
+          See which services we can offer and what depends on event approval, supplies or local requirements.
         </p>
         <a class="button button-ghost" href={withBase("/why-sjs/")}>Why bring in SJS?</a>
       </div>
@@ -109,7 +109,7 @@ const boundaries = [
       </div>
       <div class="prose">
         <p>
-          We plan staffing and hours around event size, operating hours, risks, available space and existing medical and security coverage. Volunteers work alongside professional responders and do not replace them. When there is injury, abnormal breathing, overdose concern, heat illness, severe agitation, violence, suicidality, or uncertainty about medical risk, SJS escalates rather than trying to hold the situation internally.
+          We plan staffing and hours around event size, operating hours, risks, available space and existing medical and security coverage. Volunteers work alongside professional responders and do not replace them. We call for help when someone is injured, breathing abnormally, showing signs of overdose or heat illness, severely agitated, violent, or at risk of suicide. We also call when we’re unsure about medical risk.
         </p>
         <a class="button button-primary" href={site.forms.partnership}>Email about your event</a>
       </div>

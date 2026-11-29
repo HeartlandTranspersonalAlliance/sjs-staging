@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import PageContents from "../components/PageContents.astro";
 import Button from "../components/ui/Button.astro";
-import { site } from "../data/site";
+import { site, sjsInsurance, volunteerBackgroundCheck, volunteerTraining } from "../data/site";
 
 const faqGroups = [
   {
@@ -12,7 +12,7 @@ const faqGroups = [
       {
         question: "What is Safe Journey Sanctum?",
         answer:
-          "At festivals, concerts and community events, Safe Journey Sanctum offers peer support to people who feel overwhelmed, distressed or disoriented. You choose whether to accept support."
+          "We set up a quieter place at festivals, concerts and community events. If you feel overwhelmed, distressed or disoriented, you can stop by and choose what support you want."
       },
       {
         question: "What is peer support?",
@@ -27,7 +27,7 @@ const faqGroups = [
       {
         question: "What might support look like at an event?",
         answer:
-          "Support may include active listening, reassurance, grounding, a lower-stimulation space when available, harm-reduction education, hydration reminders, or a warm handoff to medical, security, friends, or other event support."
+          "We can sit with you, listen or help you feel more grounded. You can also ask about harm reduction or take a break in a quieter spot if one is available. If you need someone else, we can help you connect with a friend or another event team."
       }
     ]
   },
@@ -37,17 +37,17 @@ const faqGroups = [
       {
         question: "What can SJS help with?",
         answer:
-          "SJS can help with nonordinary or difficult experiences, anxiety, panic, emotional distress, overstimulation, grounding, harm-reduction education, and finding the right next support step. Volunteers focus on calm presence, choice, and practical safety."
+          "You can ask us for support if you’re panicking, overstimulated or having a difficult or nonordinary experience. We can help you get oriented, talk through what might feel helpful and connect you with other support."
       },
       {
         question: "What can SJS not provide?",
         answer:
-          "SJS does not provide medical diagnosis or treatment, psychotherapy, medical clearance, security enforcement, or law-enforcement functions."
+          "We don’t diagnose or treat medical conditions, provide psychotherapy or clear anyone medically. We don’t act as security or law enforcement."
       },
       {
         question: "Does SJS offer fentanyl reagent testing?",
         answer:
-          "Yes. Fentanyl reagent testing is an additional SJS service. Availability, timing, and process depend on event approval, local requirements, staffing, and supplies. Testing does not make substance use safe or replace medical care."
+          "Yes. Ask us if we’re offering fentanyl reagent testing at your event. It depends on event approval, local requirements, staffing and supplies. Testing doesn’t make substance use safe or replace medical care."
       },
       {
         question: "When will SJS involve medical support?",
@@ -72,17 +72,17 @@ const faqGroups = [
       {
         question: "Will volunteers touch me?",
         answer:
-          "The default is no touch. If touch might help, volunteers should ask clearly first, offer no-touch options, and keep any consented touch minimal, nonsexual, visible, and easy to stop."
+          "We start without touch. If we think touch might help, we’ll ask first and offer options that don’t involve touch. Any touch you agree to must be minimal, nonsexual, visible and easy to stop."
       },
       {
         question: "Can I say no to support?",
         answer:
-          "Yes. SJS is consent-centered and aims to preserve autonomy whenever safe. Volunteers may still involve medical or safety support if there is immediate risk to you or others."
+          "Yes. You can decline support or ask us to stop. If there’s immediate danger to you or someone else, we may still call medical or safety staff."
       },
       {
         question: "Is what I share confidential?",
         answer:
-          "SJS protects privacy where possible and avoids gossip, unnecessary details, photos, or recordings of people receiving support. Confidentiality may be limited by immediate safety concerns, legal obligations, mandatory reporting duties, event medical or security needs, or serious community risk."
+          "We protect your privacy where we can. We avoid gossip, sharing unnecessary details, and photographing or recording people receiving support. We may need to share information for immediate safety, legal or mandatory reporting duties, event medical or security needs, or serious risk to the community."
       },
       {
         question: "Can a friend stay with me?",
@@ -97,7 +97,7 @@ const faqGroups = [
       {
         question: "What is integration after a nonordinary experience?",
         answer:
-          "Integration is the process of making sense of a psychedelic, emotional, spiritual, or other nonordinary experience and bringing useful lessons into everyday life in a grounded way."
+          "Integration means taking time to make sense of a psychedelic, emotional, spiritual or other nonordinary experience. You can decide what, if anything, you want to carry into everyday life."
       },
       {
         question: "What can integration look like?",
@@ -122,7 +122,11 @@ const faqGroups = [
       {
         question: "Can SJS support my event?",
         answer:
-          "SJS may be able to support events that want a calm sanctuary space, peer support, harm-reduction education, practical supplies when stocked, overdose awareness, and clear coordination with existing safety teams."
+          "We can talk through a quieter sanctuary space, peer support, overdose education and supplies when stocked. We plan alongside the teams already covering your event."
+      },
+      {
+        question: "Is SJS insured?",
+        answer: sjsInsurance
       },
       {
         question: "What does SJS need from an event?",
@@ -152,7 +156,11 @@ const faqGroups = [
       {
         question: "How much time does volunteering take?",
         answer:
-          "Typical shifts last six to eight hours. Volunteers complete a two-hour structured training course."
+          `Typical shifts last six to eight hours. ${volunteerTraining}`
+      },
+      {
+        question: "Do I need a background check to volunteer?",
+        answer: volunteerBackgroundCheck
       },
       {
         question: "Who follows up on volunteer applications?",
@@ -172,7 +180,7 @@ const faqGroups = [
       {
         question: "What is expected of volunteers during a shift?",
         answer:
-          "Volunteers are expected to be sober and fit for duty, know the escalation pathways, respect the code of conduct, know who the shift lead is, and ask for backup when a situation may exceed their role."
+          "Come to your shift sober and fit for duty. Follow the code of conduct, know who leads your shift and how to reach help, and ask for backup early."
       }
     ]
   }
