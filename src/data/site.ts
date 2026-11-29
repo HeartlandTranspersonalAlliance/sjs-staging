@@ -53,6 +53,10 @@ export const primaryCtas = [
   { label: "For organizers", href: "/organizers/" }
 ];
 
+export const volunteerTraining = "You’ll complete a two-hour training course developed by Dr. Christine Ziemer.";
+export const volunteerBackgroundCheck = "Starting in 2027, everyone joining the SJS volunteer team needs a background check. We pay for the check. If you work in social work and have recently passed a background check, you can use that check to meet the requirement.";
+export const sjsInsurance = "SJS is insured.";
+
 export const carePrinciples = [
   {
     icon: "heart",
@@ -62,12 +66,12 @@ export const carePrinciples = [
   {
     icon: "handshake",
     title: "Consent-first",
-    text: "Support starts with permission. Volunteers ask before engaging, touching belongings, changing the environment, or inviting any next step."
+    text: "We ask before offering support, moving your belongings or changing things around you. You can tell us to stop."
   },
   {
     icon: "ear",
     title: "Listen without directing",
-    text: "SJS volunteers listen without judgment and do not guide, interpret, or steer a guest's experience."
+    text: "We listen without judgment and let you make sense of your experience in your own way."
   },
   {
     icon: "shield",
@@ -80,14 +84,14 @@ export const supportOptions = [
   {
     icon: "gift",
     title: "One-time gifts",
-    text: "Help fund sanctuary supplies, outreach materials, volunteer meals, printing, and event readiness.",
+    text: "Help buy blankets, print harm reduction cards, or feed volunteers during a shift.",
     href: site.forms.donation,
     label: "Donate through HTA"
   },
   {
     icon: "heart",
     title: "Monthly support",
-    text: "Sustain training, storage, replacement supplies, and a stable volunteer program between festival seasons.",
+    text: "Help us store equipment, replace supplies and train volunteers between festivals.",
     href: site.forms.donation,
     label: "Give monthly through HTA"
   },
@@ -101,7 +105,7 @@ export const supportOptions = [
   {
     icon: "handshake",
     title: "Sponsor or host",
-    text: "Event partners can help bring peer support, education, and sanctuary infrastructure to their communities.",
+    text: "Get in touch if you’d like to sponsor supplies or host a sanctuary at your event.",
     href: site.forms.partnership,
     label: "Email Event Details"
   }
@@ -109,12 +113,12 @@ export const supportOptions = [
 
 export const eventServices = [
   "Calm sanctuary space for nonordinary or overwhelming states",
-  "Peer support staffing and volunteer coordination",
+  "Trained volunteers to staff the sanctuary and offer peer support",
   "Harm-reduction education and practical supplies when stocked",
   "Fentanyl reagent testing as an additional service, coordinated with event approval and local requirements",
   "Grounding materials, hydration reminders, and overdose awareness",
-  "Coordination pathways with medical, security, and production teams",
-  "Post-event debriefs and improvement notes"
+  "A plan for reaching medical, security, and production teams",
+  "A debrief after the event to talk through what worked and what needs to change"
 ];
 
 export const featuredEvent = {
@@ -122,7 +126,7 @@ export const featuredEvent = {
   dateLabel: "June 4–7, 2026",
   location: "Astral Valley",
   summary:
-    "SJS provided 24/7 sanctuary, peer support, harm-reduction education, and event coordination from Thursday, June 4 through the morning of Sunday, June 7.",
+    "We staffed the sanctuary around the clock, offered peer support and harm reduction education, and worked with event staff from Thursday, June 4 through the morning of Sunday, June 7.",
   href: "/news/cosmic-kinection-2026/"
 };
 

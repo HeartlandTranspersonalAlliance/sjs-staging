@@ -7,14 +7,14 @@ imageAlt: "Five SJS volunteers standing behind a booth at Getter"
 category: "field recap"
 ---
 
-For our second event, we attended Getter at the Warehouse on Broadway in Kansas City with more than 500 people in attendance.
+Getter at the Warehouse on Broadway in Kansas City was our second event. More than 500 people attended the show.
 
 <figure>
   <img src="../../assets/blog/getter-group.jpg" alt="Five SJS members standing behind a booth at Getter" width="1024" height="768" loading="lazy" decoding="async" />
   <figcaption>Pictured left to right: Nate, Mooncat, Dale, Ah, and Liz.</figcaption>
 </figure>
 
-Special thanks to Production Manager Patrick Grantello and Katie Foster of Sunshine DIY Studio for the incredible shirts.
+Thanks to production manager Patrick Grantello and to Katie Foster of Sunshine DIY Studio for the shirts.
 
 At the time of this recap, our next planned event was Phantom Music Festival. Interested volunteers can [apply to join SJS](https://forms.gle/iZt6DJF9YRQfXHHx5).
 
