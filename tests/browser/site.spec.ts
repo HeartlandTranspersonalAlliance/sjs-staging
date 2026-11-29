@@ -87,3 +87,26 @@ test('volunteer entry point works without JavaScript', async ({ browser }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Volunteer with Safe Journey Sanctum');
   await context.close();
 });
+
+
+test('commitment announcement and audience deep links work', async ({ page }) => {
+  await page.goto(base);
+  await page.getByRole('link', { name: 'Read our commitments' }).click();
+  const route = base + 'our-commitment-to-you/';
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Our commitment to you');
+  const jumps = page.getByRole('navigation', { name: 'Jump to a commitment' });
+
+  for (const [id, label] of [
+    ['guests', 'For guests'],
+    ['organizers', 'For event organizers'],
+    ['volunteers', 'For volunteers']
+  ]) {
+    await jumps.getByRole('link', { name: label }).click();
+    await expect(page).toHaveURL(new RegExp(route + '#' + id + '$'));
+    await expect(page.locator(`#${id}:target h2`)).toBeInViewport();
+  }
+
+  await expect(page.locator('#volunteers').getByRole('heading', { name: 'Growth, learning, and accountability' })).toBeVisible();
+  await page.goto(route + '#organizers');
+  await expect(page.locator('#organizers:target h2')).toBeInViewport();
+});

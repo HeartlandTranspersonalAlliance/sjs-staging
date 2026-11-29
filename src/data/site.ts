@@ -35,7 +35,10 @@ export const navItems = [
   { label: "Contact", href: "/contact/" }
 ];
 
+export const commitmentPath = "/our-commitment-to-you/";
+
 export const secondaryNavItems = [
+  { label: "Our commitment to you", href: commitmentPath },
   { label: "Why SJS", href: "/why-sjs/" },
   { label: "Our Model", href: "/model/" },
   { label: "FAQ", href: "/faq/" },

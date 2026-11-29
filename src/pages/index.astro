@@ -4,7 +4,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import EmergencyNotice from "../components/EmergencyNotice.astro";
 import FieldPhoto from "../components/FieldPhoto.astro";
 import Button from "../components/ui/Button.astro";
-import { carePrinciples, site } from "../data/site";
+import { carePrinciples, commitmentPath, site } from "../data/site";
 import { withBase } from "../utils/paths";
 import { formatDate } from "../utils/dates";
 const posts = (await getCollection("news"))
@@ -29,6 +29,18 @@ const posts = (await getCollection("news"))
         <FieldPhoto src="/assets/events/ck2026/team_portrait.jpeg" alt="SJS volunteers gathered inside the sanctuary tent at Cosmic Kinection" eager sizes="(max-width: 440px) calc(100vw - 3rem), 392px" />
         <figcaption>Our team at Cosmic Kinection 2026, Astral Valley</figcaption>
       </figure>
+    </div>
+  </section>
+  <section class="commitment-announcement" aria-labelledby="commitment-announcement-title">
+    <div class="site-container">
+      <div class="commitment-announcement-inner">
+        <div>
+          <p class="eyebrow">What you can count on</p>
+          <h2 id="commitment-announcement-title">Our commitment to you</h2>
+          <p>Free support for guests, clear coordination with organizers, and care for the volunteers who make the sanctuary possible.</p>
+        </div>
+        <Button variant="ghost" href={commitmentPath}>Read our commitments</Button>
+      </div>
     </div>
   </section>
   <section class="section">
@@ -74,6 +86,21 @@ const posts = (await getCollection("news"))
   figcaption { color: var(--muted); font-size: .85rem; margin-top: 12px; text-align: center; }
   .support-link { color: var(--muted); margin-top: 20px; font-size: 1rem; }
   .support-link a { text-decoration: underline; text-underline-offset: .2em; }
+  .commitment-announcement-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem 2rem;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    border: 1px solid var(--line);
+    border-inline-start: .25rem solid var(--amber);
+    border-radius: .9rem;
+    background: linear-gradient(110deg, var(--linen), var(--surface));
+  }
+  .commitment-announcement .eyebrow { color: var(--amber); margin: 0 0 .4rem; }
+  .commitment-announcement h2 { margin: 0; }
+  .commitment-announcement p:not(.eyebrow) { color: var(--muted); margin: .5rem 0 0; max-width: 61ch; }
   .volunteer-band { background: var(--linen); border-block: 1px solid var(--line); }
   .principles { margin: 0; }
   .principles div { padding: 20px 0; border-top: 1px solid var(--line); }
