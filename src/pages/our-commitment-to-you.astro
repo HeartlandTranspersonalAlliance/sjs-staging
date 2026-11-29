@@ -1,0 +1,162 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import Icon from "../components/Icon.astro";
+import Button from "../components/ui/Button.astro";
+
+const commitments = [
+  {
+    id: "guests",
+    audience: "For guests",
+    icon: "heart",
+    title: "Support at the sanctuary is always free",
+    paragraphs: [
+      "We will never charge you for peer support, hearing protection, fentanyl test kits, evidence-based information cards, or any other supplies or services we offer at the sanctuary.",
+      "We believe we have a moral and ethical responsibility to make sure cost never stands between you and harm reduction."
+    ],
+    href: "/faq/#getting-support",
+    link: "What to expect at the sanctuary"
+  },
+  {
+    id: "organizers",
+    audience: "For event organizers",
+    icon: "handshake",
+    title: "We aim to stay until the event is over",
+    paragraphs: [
+      "We work toward peer support from the start of your event through its close. At multi-day festivals, we aim to provide 24/7 support whenever event conditions allow and organizers permit it.",
+      "Before doors open, we’ll work with your event, safety, medical, and security teams to agree on roles, communication, and how guests are referred between teams. We’ll respect those protocols throughout the event."
+    ],
+    href: "/organizers/",
+    link: "Work with SJS"
+  },
+  {
+    id: "volunteers",
+    audience: "For volunteers",
+    icon: "users",
+    title: "We’ll support you and make room for you to be yourself",
+    paragraphs: [
+      "Peer support and harm reduction education can be demanding. We’ll do everything we can to get you the resources you need before, during, and after events, from training and briefings to backup during your shift and time to debrief afterward.",
+      "We ask you to wear your SJS-provided shirt so guests know who to ask for help. Beyond that, we encourage you to dress like yourself. We want to look like members of the communities we serve, not security or law enforcement, so people feel more comfortable approaching us."
+    ],
+    growth: {
+      title: "Growth, learning, and accountability",
+      text: "We want volunteers to feel able to ask questions, seek feedback, and learn from mistakes. When harm occurs, we use restorative justice whenever possible: we listen to those affected, take responsibility, and look for ways to repair the harm and prevent it from recurring. Punitive measures are a last resort. We’ll still take immediate steps to protect people when safety is at risk."
+    },
+    href: "/volunteer/",
+    link: "Explore volunteering"
+  }
+];
+---
+
+<BaseLayout
+  title="Our Commitment to You"
+  description="What Safe Journey Sanctum promises guests, event organizers, and volunteers: no-cost harm reduction, coordinated event coverage, and support for the people who provide it."
+>
+  <PageHero
+    eyebrow="Safe Journey Sanctum"
+    title="Our commitment to you"
+    text="Here’s what you can expect from us when you visit the sanctuary, bring us to an event, or volunteer with our team."
+    compact
+  />
+
+  <div class="site-container commitment-content">
+    <nav class="commitment-jumps" aria-label="Jump to a commitment">
+      {commitments.map(({ id, audience }) => (
+        <a href={`#${id}`}>{audience}<span aria-hidden="true">↓</span></a>
+      ))}
+    </nav>
+
+    <div class="commitment-list">
+      {commitments.map(({ id, audience, icon, title, paragraphs, growth, href, link }) => (
+        <section id={id} class="commitment-card" aria-labelledby={`${id}-title`}>
+          <div class="section-label">
+            <span class="commitment-icon" aria-hidden="true"><Icon name={icon} /></span>
+            <p class="eyebrow">{audience}</p>
+          </div>
+          <div class="commitment-copy">
+            <h2 id={`${id}-title`}>{title}</h2>
+            {paragraphs.map(paragraph => <p>{paragraph}</p>)}
+            {growth && (
+              <div class="growth-note">
+                <h3 id="volunteer-growth">{growth.title}</h3>
+                <p>{growth.text}</p>
+              </div>
+            )}
+            <Button variant="ghost" href={href}>{link}</Button>
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .commitment-content {
+    max-width: 68rem;
+    padding-block: 1.25rem clamp(3.5rem, 7vw, 6rem);
+  }
+  .commitment-jumps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem;
+    margin: 0 0 clamp(1.5rem, 4vw, 2.5rem);
+  }
+  .commitment-jumps a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    min-height: 2.75rem;
+    padding: .45rem .9rem;
+    border: 1px solid var(--line);
+    border-radius: .65rem;
+    background: var(--control-bg);
+    color: var(--ink);
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .commitment-jumps a:hover { background: var(--control-bg-hover); }
+  .commitment-jumps span { color: var(--amber); }
+  .commitment-list { display: grid; gap: 1.15rem; }
+  .commitment-card {
+    --accent: var(--sage);
+    display: grid;
+    grid-template-columns: minmax(8rem, .4fr) minmax(0, 1.6fr);
+    align-items: start;
+    gap: clamp(1rem, 4vw, 3rem);
+    padding: clamp(1.25rem, 4vw, 2.7rem);
+    border: 1px solid var(--line);
+    border-inline-start: .25rem solid var(--accent);
+    border-radius: .9rem;
+    background: var(--surface);
+    scroll-margin-top: 6.5rem;
+  }
+  #organizers { --accent: var(--amber); }
+  #volunteers { --accent: var(--violet); }
+  .commitment-card:target { border-color: var(--accent); }
+  .section-label { display: grid; gap: .7rem; }
+  .section-label .eyebrow { margin: 0; color: var(--accent); }
+  .commitment-icon {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    background: var(--control-bg);
+    border: 1px solid var(--line);
+    border-radius: .65rem;
+    color: var(--accent);
+    font-size: 1.3rem;
+  }
+  .commitment-copy h2 { margin: 0 0 .7rem; max-width: 32ch; }
+  .commitment-copy p { margin: 0 0 .85rem; max-width: 65ch; color: var(--muted); }
+  .growth-note { border-top: 1px solid var(--line); margin-top: 1.25rem; padding-top: 1.15rem; }
+  .growth-note h3 { margin: 0 0 .5rem; color: var(--accent); }
+  .commitment-copy :global(.button) { margin-top: .25rem; }
+  @media (max-width: 620px) {
+    .commitment-card { grid-template-columns: 1fr; }
+    .section-label { display: flex; align-items: center; }
+  }
+  @media (max-width: 410px) {
+    .commitment-jumps { display: grid; }
+  }
+</style>
