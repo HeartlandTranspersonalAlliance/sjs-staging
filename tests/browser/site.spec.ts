@@ -107,6 +107,8 @@ test('commitment announcement and audience deep links work', async ({ page }) =>
   }
 
   await expect(page.locator('#volunteers').getByRole('heading', { name: 'Growth, learning, and accountability' })).toBeVisible();
+  // Enter from another document to exercise a direct link, not a second in-page scroll.
+  await page.goto(base);
   await page.goto(route + '#organizers');
   await expect(page.locator('#organizers:target h2')).toBeInViewport();
 });
