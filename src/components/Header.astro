@@ -103,6 +103,9 @@ function isCurrentPage(href: string): boolean {
     boundMenus.add(menu);
     syncDisclosureState(menu);
     menu.addEventListener("toggle", () => syncDisclosureState(menu));
+    menu.querySelector<HTMLElement>(":scope > summary")?.addEventListener("click", () => {
+      requestAnimationFrame(() => syncDisclosureState(menu));
+    });
   });
   const handlePageLoad = () => {
     syncScrolledState();
