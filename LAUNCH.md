@@ -37,7 +37,7 @@ Staging content pages have `noindex, follow`, and the staging build removes `dis
 - [x] Publish the confirmed volunteer details on `/volunteer/` and the FAQ, including age 21 or older, typical six-to-eight-hour shifts, a two-hour structured training course, and follow-up by HTA’s application review committee.
 - [ ] Have the HTA application owner verify delivery and expected follow-up through an authorized test. The public volunteer form opens successfully.
 - [ ] Have the inbox owner verify that `info@safejourneysanctum.org` receives general and partnership inquiries and confirm who monitors it.
-- [ ] Have the HTA donation owner confirm one-time and monthly giving, SJS designation and receipt steps. Both CTAs use the approved HTA homepage, which showed no public giving path in the review. Before launch, HTA needs to expose that path on its homepage or approve a direct giving URL.
+- [ ] Have the HTA donation owner confirm the one-time and monthly giving URL, SJS designation, and receipt steps. The preview directs donors to the SJS inbox for giving instructions and links to HTA for organization information.
 - [ ] Have the service lead review testing, consent, privacy, emergency-escalation and resource information. Confirm external resource destinations and current availability.
 - [ ] Confirm upcoming dates or keep the explicit “No upcoming dates are confirmed” notice.
 - [ ] Record photo permission and photographer credits for the selected Cosmic images.
@@ -49,6 +49,7 @@ Staging content pages have `noindex, follow`, and the staging build removes `dis
 ## Legacy URL checks
 
 - Keep `/`, `/about/`, `/model/`, `/faq/`, `/volunteer/`, `/news/`, `/contact/` and `/events/`. Test `/getter/` and `/welcome-to-safe-journey-sanctum/` with JavaScript disabled. Static Pages serves the aliases as HTML refresh pages with fallback links to the canonical articles. The unlisted 2050 draft paths returned 404 on production.
+- Verify `/why-sjs/` lands on `/organizers/#services` and `/impact/` lands on `/news/#event-recaps` with JavaScript disabled. The aliases have fallback links and are excluded from the sitemap.
 - Serve Atom at `/feed.xml` and retain the existing absolute entry IDs for Getter and the welcome article. Keep the news pages as canonical entry links and use the updated article content. [Legacy sitemap](https://safejourneysanctum.org/sitemap.xml) · [Legacy Atom feed](https://safejourneysanctum.org/feed.xml)
 - Check the legacy image URLs used by the old site and feed. Under `/assets/images/`, verify `sjslogo.png`, `petition-banner.jpg`, `abstract-home.png`, `blog/getter-group.jpg`, `blog/dale-patrick.jpg` and the three `blog/getter-poster` variants.
 - Test an unknown URL on public Pages. It should return HTTP 404 and offer links to recover. Verify the custom page and legacy article aliases are absent from the canonical sitemap.
@@ -80,7 +81,7 @@ If deployment fails or a release-critical route, action, or indexing check fails
 - Keep “nonordinary states” intentionally undefined.
 - Use “We prioritize no touch whenever possible.” as the published policy wording.
 - Fentanyl reagent testing is an active additional service.
-- HTA’s homepage is the approved donation destination. Confirm the one-time and monthly giving options with HTA before launch.
+- HTA handles donations for SJS. Confirm the one-time and monthly giving options and the direct destination with HTA before launch.
 - Groups, organizations and communities can request Narcan and opioid overdose response, CPR or peer support training. Describe the training by topic.
 - Integration circles accept inquiries about availability.
 - Cosmic Kinection coverage was 24/7 from June 4 through the morning of June 7, 2026, in Astral Valley. Album upload dates do not extend those service hours.

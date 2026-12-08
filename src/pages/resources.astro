@@ -1,23 +1,27 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import EmergencyNotice from "../components/EmergencyNotice.astro";
+import FieldPhoto from "../components/FieldPhoto.astro";
 import PageHero from "../components/PageHero.astro";
 import PageContents from "../components/PageContents.astro";
 import Card from "../components/ui/Card.astro";
-import { resources } from "../data/site";
+import { emergencyGuidance } from "../data/site";
 import { withBase } from "../utils/paths";
 
 const preparationTips = [
-  "Know where medical, security, hydration, bathrooms, exits, and quieter spaces are located.",
+  "Know where to find medical and harm-reduction services, security, water, bathrooms, exits, and quieter spaces.",
   "Plan transportation, rest, food, water, medications, and buddy check-ins before the event.",
   "Ask for help early if you feel overwhelmed, disoriented, overheated, unsafe, or unable to settle."
 ];
 
-const medicalRedFlags = [
-  "Unconsciousness, inability to wake, or abnormal/slow breathing",
-  "Blue or gray lips, choking, gurgling, or suspected opioid overdose",
-  "Chest pain, seizure, serious injury, head strike, or severe vomiting",
-  "Heat illness concern, collapse, severe agitation, suicidality, or credible threat"
+const warningSigns = [
+  "Unconscious or can’t be woken",
+  "Slow or unusual breathing, choking, or gurgling",
+  "Blue or gray lips or other signs of a possible opioid overdose",
+  "Chest pain or a seizure",
+  "Serious injury, a blow to the head, or severe vomiting",
+  "Signs of heat illness or collapse",
+  "Severe agitation, risk of suicide, or a credible threat of harm"
 ];
 
 const integrationLinks = [
@@ -46,61 +50,50 @@ const integrationLinks = [
   <EmergencyNotice />
 
   <PageContents
+    id="preparation"
     items={[
-      { label: "Resource overview", href: "#preparation" },
+      { label: "Before you go", href: "#preparation-details" },
       { label: "During a difficult experience", href: "#difficult-experiences" },
-      { label: "Preparation", href: "#preparation-details" },
       { label: "Consent and privacy", href: "#consent" },
       { label: "Crisis and overdose support", href: "#support-lines" },
       { label: "Integration", href: "#integration" }
     ]}
   />
 
-  <section class="section" id="preparation">
-    <div class="site-container card-grid resources-grid">
-      {
-        resources.map((resource) => (
-          <Card icon={resource.icon} class="resource-card">
-            <h2>{resource.title}</h2>
-            <p>{resource.text}</p>
-            <a class="button button-ghost card-action" href={withBase(resource.href)} aria-label={`View resource: ${resource.title}`}>View resource</a>
-          </Card>
-        ))
-      }
+  <section class="section-tight preparation-section" id="preparation-details">
+    <div class="site-container split-grid">
+      <div class="prose">
+        <h2>Before you go</h2>
+        <ul class="content-list">
+          {preparationTips.map((tip) => <li>{tip}</li>)}
+        </ul>
+      </div>
+      <figure class="resource-figure">
+        <FieldPhoto
+          class="resource-photo"
+          src="/assets/events/field/supplies-booth-detail.jpg"
+          alt="Harm-reduction education materials spread across the sanctuary table"
+        />
+        <figcaption>Education materials and supplies at the sanctuary welcome table</figcaption>
+      </figure>
     </div>
   </section>
 
   <section class="section-tight resource-band" id="difficult-experiences">
     <div class="site-container two-grid">
       <div class="prose break-avoid">
-        <p class="eyebrow">During a difficult experience</p>
-        <h2>Help someone find a quieter space</h2>
+        <h2>During a difficult experience</h2>
         <p>
-          Speak calmly, introduce yourself, ask what would feel supportive, and avoid crowding the person. Help them find water, shade, a quieter place, or a trusted friend when appropriate.
+          Speak calmly, introduce yourself and ask what would feel supportive. Stay nearby, give the person space and help them find water, shade, a quieter place, or a trusted friend when appropriate.
+        </p>
+        <p>
+          A peer support volunteer can listen, help you find a quieter spot, or help you reach a trusted friend or event medical staff.
         </p>
       </div>
       <Card icon="cross" class="service-card break-avoid">
         <h3>Know when to seek medical help</h3>
         <p>
-          If someone is unconscious, struggling to breathe, overheating, injured, confused in a dangerous way, or showing overdose symptoms, involve medical support immediately.
-        </p>
-      </Card>
-    </div>
-  </section>
-
-  <section class="section" id="preparation-details">
-    <div class="site-container two-grid">
-      <div class="prose">
-        <p class="eyebrow">Preparation</p>
-        <h2>Before you go</h2>
-        <ul class="content-list">
-          {preparationTips.map((tip) => <li>{tip}</li>)}
-        </ul>
-      </div>
-      <Card icon="heart" class="service-card">
-        <h3>What peer support can do</h3>
-        <p>
-          We can listen, help you get oriented or walk with you to another source of support.
+          Get medical help immediately if someone is unconscious, struggling to breathe, overheating, injured, so confused they can’t stay safe, or showing signs of an overdose.
         </p>
       </Card>
     </div>
@@ -109,30 +102,28 @@ const integrationLinks = [
   <section class="section-tight consent-strip" id="consent">
     <div class="site-container split-grid">
       <div>
-        <p class="eyebrow">Consent and privacy</p>
-        <h2>Ask permission first</h2>
+        <h2>Consent and privacy</h2>
       </div>
-      <p>
-        Ask before offering support, moving belongings, changing music or lighting, inviting someone else to join, or sharing details afterward. SJS protects privacy where possible, but safety concerns, legal obligations, mandatory reporting, or medical or security needs can limit confidentiality.
-      </p>
+      <div class="prose">
+        <p>Ask before offering support, moving someone’s belongings, changing music or lighting, or inviting someone else to join.</p>
+        <p>Ask before sharing details about someone’s experience. SJS shares details when needed for medical care or safety, or when the law requires it.</p>
+        <p><a href={withBase("/faq/#consent-privacy-and-boundaries")}>How SJS respects consent and privacy</a></p>
+      </div>
     </div>
   </section>
 
   <section class="section" id="support-lines">
     <div class="site-container two-grid">
       <div class="prose break-avoid">
-        <p class="eyebrow">Crisis and overdose support</p>
-        <h2>When to involve medical support</h2>
+        <h2>Crisis and overdose support</h2>
         <ul class="content-list">
+          <li>{emergencyGuidance}</li>
           <li>
-            In a medical emergency, <a href="tel:911">call 911</a> or contact on-site medical or security staff.
-          </li>
-          <li>
-            For mental health crisis support in the United States, call or text 988 or visit the
+            For mental health crisis support in the United States, call or text 988 or visit the{" "}
             <a href="https://988lifeline.org/">988 Suicide &amp; Crisis Lifeline</a>.
           </li>
           <li>
-            For peer support during or after a psychedelic experience, visit the
+            For peer support during or after a psychedelic experience, visit the{" "}
             <a href="https://firesideproject.org/support-line">Fireside Project support line</a>.
           </li>
           <li>Find out where to get naloxone locally and carry it when possible.</li>
@@ -141,7 +132,7 @@ const integrationLinks = [
       <Card icon="cross" class="service-card break-avoid">
         <h3>Signs that need immediate attention</h3>
         <ul class="content-list">
-          {medicalRedFlags.map((flag) => <li>{flag}</li>)}
+          {warningSigns.map((sign) => <li>{sign}</li>)}
         </ul>
       </Card>
     </div>
@@ -150,16 +141,15 @@ const integrationLinks = [
   <section class="section-tight resource-band" id="integration">
     <div class="site-container two-grid">
       <div class="prose break-avoid">
-        <p class="eyebrow">Integration</p>
         <h2>Making sense of an experience</h2>
         <p>
-          After a psychedelic, emotional, spiritual or other nonordinary experience, give yourself time to decide what feels useful in everyday life. You don’t have to find a meaning or make a big decision right away. Give yourself room to question an insight before acting on it.
+          After a psychedelic, emotional, spiritual, or other intense experience, give yourself time to work through what happened. Notice what feels helpful in everyday life and revisit any insights before making major decisions.
         </p>
       </div>
       <div class="prose break-avoid">
         <h3>Find ongoing support</h3>
         <p>
-          Integration can include rest, journaling, art, time in nature, gentle movement, trusted conversation, integration circles, or therapy with an integration-informed clinician.
+          You might rest, eat regular meals, write or make art, spend time outside, or talk with someone you trust. Local groups or a therapist with experience helping people make sense of intense experiences can also offer support.
         </p>
         <ul class="link-list" role="list">
           {integrationLinks.map((link) => <li><a class="resource-link" href={link.href} target="_blank" rel="noopener noreferrer" aria-label={`${link.label} (opens in a new tab)`}><span>{link.label}</span><span aria-hidden="true">↗</span></a></li>)}
@@ -170,29 +160,30 @@ const integrationLinks = [
 </BaseLayout>
 
 <style>
-  .resource-card h2 {
-    font-size: 1.22rem;
-    margin: 0 0 10px;
+  .preparation-section {
+    padding-block-start: clamp(0.75rem, 3vw, 1.5rem);
   }
 
-  .resource-card p {
+  .resource-figure {
+    margin: 0;
+  }
+
+  .resource-figure figcaption {
     color: var(--muted);
+    font-size: 0.9375rem;
+    margin-top: 0.5rem;
   }
 
-  .resources-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  :global(.resource-photo) {
+    border-radius: 12px;
+    display: block;
+    height: auto;
+    width: 100%;
   }
 
-  .resource-band,
-  .consent-strip {
+  .resource-band {
     background: var(--linen);
     border-bottom: 1px solid var(--line);
     border-top: 1px solid var(--line);
-  }
-
-  @media (max-width: 760px) {
-    .resources-grid {
-      grid-template-columns: 1fr;
-    }
   }
 </style>

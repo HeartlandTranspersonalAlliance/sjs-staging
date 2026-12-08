@@ -7,11 +7,12 @@ interface Props {
   text: string;
   image?: string;
   imageAlt?: string;
+  imageCaption?: string;
   compact?: boolean;
-  art?: "sanctuary" | "training" | "resources" | "support" | "events" | "organizers" | "impact";
+  art?: "sanctuary" | "resources";
 }
 
-const { eyebrow, title, text, image, imageAlt = "", art, compact = art === "resources" } = Astro.props;
+const { eyebrow, title, text, image, imageAlt = "", imageCaption, art, compact = art === "resources" } = Astro.props;
 const sanctuary = {
   src: "/assets/events/ck2026/inside-sanctuary-night.jpeg",
   alt: "Blankets and cushions beneath string lights inside the sanctuary tent"
@@ -22,124 +23,83 @@ const festival = {
 };
 const artwork = {
   sanctuary,
-  training: sanctuary,
-  resources: festival,
-  support: sanctuary,
-  events: festival,
-  organizers: festival,
-  impact: sanctuary
+  resources: festival
 };
 const photo = image ? { src: image, alt: imageAlt } : art ? artwork[art] : undefined;
 const showPhoto = photo && !compact;
 ---
 
-<section class:list={["page-hero", { compact: !showPhoto }]}>
+<section class:list={["page-hero", "grid-atmosphere", { "has-photo": showPhoto }]}>
   <div class="site-container page-hero-grid">
-    <div class="centered-copy">
+    <div>
       {eyebrow && <p class="eyebrow">{eyebrow}</p>}
       <h1>{title}</h1>
       <p class="lede">{text}</p>
       {Astro.slots.has("actions") && <div class="page-hero-actions"><slot name="actions" /></div>}
     </div>
     {showPhoto && (
-      <FieldPhoto
-        src={photo.src}
-        alt={photo.alt}
-        class="page-hero-image"
-        eager
-        sizes="(max-width: 760px) calc(100vw - 2.25rem), (max-width: 767px) calc(100vw - 3rem), (max-width: 860px) calc(100vw - 4rem), (max-width: 1023px) calc((100vw - 4rem - 44px) * 0.432), (max-width: 1360px) calc((100vw - 5rem - 44px) * 0.432), 534px"
-      />
+      <figure class="page-hero-figure">
+        <FieldPhoto
+          src={photo.src}
+          alt={photo.alt}
+          class="page-hero-image"
+          eager
+          sizes="(max-width: 450px) calc(100vw - 2.25rem), (max-width: 56rem) min(92vw, 36rem), min(40vw, 34rem)"
+        />
+        {imageCaption && <figcaption>{imageCaption}</figcaption>}
+      </figure>
     )}
   </div>
 </section>
 
 <style>
   .page-hero {
-    background:
-      radial-gradient(circle at 12% 12%, var(--body-halo-violet), transparent 30rem),
-      linear-gradient(135deg, var(--body-halo-amber), transparent 54%),
-      var(--linen);
     border-bottom: 1px solid var(--line);
-    overflow: hidden;
-    padding: 48px 0;
-    position: relative;
-  }
-
-  .page-hero::before {
-    background: var(--sjs-logo-url) center / contain no-repeat;
-    content: "";
-    height: 30rem;
-    opacity: 0.025;
-    pointer-events: none;
-    position: absolute;
-    right: -10rem;
-    top: -12rem;
-    width: 30rem;
-  }
-
-  .page-hero > .site-container {
-    position: relative;
+    padding-block: var(--section-space-tight);
   }
 
   .page-hero-grid {
-    align-items: center;
+    align-items: start;
     display: grid;
-    gap: clamp(22px, 3.4vw, 44px);
-    grid-template-columns: minmax(0, 0.95fr) minmax(280px, 0.72fr);
+    gap: var(--pair-gap);
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .page-hero h1 {
-    font-size: var(--type-page-title);
-    line-height: 1.15;
-    margin: 8px 0 12px;
-    max-width: min(100%, 24ch);
-    text-wrap: balance;
+    margin-block-end: .65rem;
   }
 
-  .page-hero .lede {
-    max-width: 39rem;
+  .page-hero .lede { max-width: 62ch; }
+
+  .page-hero-actions { margin-block-start: 1.25rem; }
+
+  .page-hero-figure {
+    margin: 0;
+    width: min(100%, 36rem);
   }
 
-  .page-hero-actions {
-    margin-top: 1.25rem;
-  }
-
-  :global(.page-hero-image) {
-    aspect-ratio: 4 / 3;
+  .page-hero-figure :global(.page-hero-image) {
     border: 1px solid var(--line);
     border-radius: 12px;
     display: block;
-    object-fit: cover;
+    height: auto;
     width: 100%;
   }
 
-  @media (min-width: 768px) {
-    .page-hero {
-      padding: 56px 0;
-    }
+  figcaption {
+    color: var(--muted-soft);
+    font-size: .9rem;
+    margin-block-start: .5rem;
   }
 
-  @media (min-width: 1024px) {
-    .page-hero {
-      padding: 64px 0;
+  @media (min-width: 56rem) {
+    .has-photo .page-hero-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+    }
+
+    .page-hero-figure {
+      justify-self: end;
+      width: min(100%, 34rem);
     }
   }
-
-  @media (max-width: 860px) {
-    .page-hero-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .page-hero::before {
-      display: none;
-    }
-
-    .page-hero {
-      padding: 34px 0;
-    }
-  }
-
-  .compact .page-hero-grid { grid-template-columns: 1fr; }
-  .compact h1 { max-width: 28ch; }
-  .compact .lede { max-width: 65ch; }
 </style>

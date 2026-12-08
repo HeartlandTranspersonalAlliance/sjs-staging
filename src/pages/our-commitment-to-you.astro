@@ -3,16 +3,16 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import Icon from "../components/Icon.astro";
 import Button from "../components/ui/Button.astro";
+import { withBase } from "../utils/paths";
 
 const commitments = [
   {
     id: "guests",
     audience: "For guests",
     icon: "heart",
-    title: "Support at the sanctuary is always free",
+    title: "Free support at the sanctuary",
     paragraphs: [
-      "We will never charge you for peer support, hearing protection, fentanyl test kits, evidence-based information cards, or any other supplies or services we offer at the sanctuary.",
-      "We believe no one should have to go without harm reduction because they can’t pay."
+      "Peer support and other services at the sanctuary are free. We also provide supplies at no cost when available, including hearing protection, fentanyl test kits and evidence-based information cards."
     ],
     href: "/faq/#getting-support",
     link: "What to expect at the sanctuary"
@@ -21,29 +21,29 @@ const commitments = [
     id: "organizers",
     audience: "For event organizers",
     icon: "map",
-    title: "We aim to stay until the event is over",
+    title: "Sanctuary hours we plan together",
     paragraphs: [
-      "We aim to staff the sanctuary from the start of your event through closing. At multi-day festivals, we aim to stay open around the clock when the event can support it and organizers approve.",
-      "Before doors open, we’ll work with your event, safety, medical, and security teams to agree on roles, communication, and how guests are referred between teams. We’ll respect those protocols throughout the event."
+      "We agree on sanctuary hours with your event team. We aim to staff the sanctuary from opening through closing, including around-the-clock coverage at multi-day festivals when feasible and approved by organizers.",
+      "Before doors open, we agree with your event, safety, medical and security teams on who does what, how to reach each other and how to help guests reach the right team. We follow that plan throughout the event."
     ],
-    href: "/organizers/",
-    link: "Work with SJS"
+    href: "/organizers/#event-details",
+    link: "Plan support for your event"
   },
   {
     id: "volunteers",
     audience: "For volunteers",
     icon: "users",
-    title: "We’ll support you and make room for you to be yourself",
+    title: "Training and backup",
     paragraphs: [
-      "Peer support and harm reduction education can be demanding. We’ll do what we can to get you what you need: training and a briefing before the event, backup during your shift, and time to talk afterward.",
-      "We ask you to wear your SJS-provided shirt so guests know who to ask for help. Beyond that, we encourage you to dress like yourself. We want to look like members of the communities we serve, not security or law enforcement, so people feel more comfortable approaching us."
+      "We give volunteers training and a briefing before the event, backup during each shift and time to talk afterward.",
+      "Wear the SJS shirt we provide so guests know who to ask for help. We encourage you to dress like yourself so people feel comfortable approaching you."
     ],
     growth: {
       title: "Growth, learning, and accountability",
-      text: "We want volunteers to feel able to ask questions, seek feedback, and learn from mistakes. When someone is harmed, we use restorative justice whenever possible. We listen to the people affected, take responsibility for what happened, and look for ways to repair the harm and keep it from happening again. Punitive measures are a last resort. We’ll still take immediate steps to protect people when safety is at risk."
+      text: "We encourage volunteers to ask questions, seek feedback and learn from mistakes. When someone is harmed, we listen to the people affected, take responsibility and look for ways to repair the harm and prevent it from happening again. We act immediately when anyone’s safety is at risk."
     },
-    href: "/volunteer/",
-    link: "Explore volunteering"
+    href: "/volunteer/#before-you-apply",
+    link: "See volunteer requirements"
   }
 ];
 ---
@@ -80,6 +80,7 @@ const commitments = [
               <div class="growth-note">
                 <h3 id="volunteer-growth">{growth.title}</h3>
                 <p>{growth.text}</p>
+                <p class="prose"><a href={withBase("/contact/")}>Ask about our volunteer conduct policies</a></p>
               </div>
             )}
             <Button variant="ghost" href={href}>{link}</Button>
@@ -92,7 +93,6 @@ const commitments = [
 
 <style>
   .commitment-content {
-    max-width: 68rem;
     padding-block: 1.25rem clamp(3.5rem, 7vw, 6rem);
   }
   .commitment-jumps {
@@ -117,13 +117,9 @@ const commitments = [
   }
   .commitment-jumps a:hover { background: var(--control-bg-hover); }
   .commitment-jumps span { color: var(--amber); }
-  .commitment-list { display: grid; gap: 1.15rem; }
+  .commitment-list { display: grid; gap: 1.15rem; max-width: 64rem; }
   .commitment-card {
     --accent: var(--sage);
-    display: grid;
-    grid-template-columns: minmax(8rem, .4fr) minmax(0, 1.6fr);
-    align-items: start;
-    gap: clamp(1rem, 4vw, 3rem);
     padding: clamp(1.25rem, 4vw, 2.7rem);
     border: 1px solid var(--line);
     border-inline-start: .25rem solid var(--accent);
@@ -134,7 +130,7 @@ const commitments = [
   #organizers { --accent: var(--amber); }
   #volunteers { --accent: var(--violet); }
   .commitment-card:target { border-color: var(--accent); }
-  .section-label { display: grid; gap: .7rem; }
+  .section-label { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem; margin-bottom: .7rem; }
   .section-label .eyebrow { margin: 0; color: var(--accent); }
   .commitment-icon {
     display: grid;
@@ -152,10 +148,6 @@ const commitments = [
   .growth-note { border-top: 1px solid var(--line); margin-top: 1.25rem; padding-top: 1.15rem; }
   .growth-note h3 { margin: 0 0 .5rem; color: var(--accent); }
   .commitment-copy :global(.button) { margin-top: .25rem; }
-  @media (max-width: 620px) {
-    .commitment-card { grid-template-columns: 1fr; }
-    .section-label { display: flex; align-items: center; }
-  }
   @media (max-width: 410px) {
     .commitment-jumps { display: grid; }
   }

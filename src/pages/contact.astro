@@ -3,80 +3,51 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import Button from "../components/ui/Button.astro";
 import Card from "../components/ui/Card.astro";
-import { site } from "../data/site";
-
-const contactPaths = [
-  {
-    icon: "map",
-    title: "Event partnership",
-    text: "Tell us your event date, location, expected attendance, venue setup and the support you need. Include your medical and security plan.",
-    href: site.forms.partnership,
-    label: "Email about an event"
-  },
-  {
-    icon: "message",
-    title: "General questions",
-    text: "Email us about volunteering, education, donations, resources or working together.",
-    href: site.forms.contact,
-    label: "Email SJS"
-  }
-];
+import { emergencyGuidance, site } from "../data/site";
+import { withBase } from "../utils/paths";
 ---
 
 <BaseLayout title="Contact" description="Contact SJS for event partnership, volunteer, donation, and general inquiries.">
   <PageHero
     title="Contact Safe Journey Sanctum"
-    text="Email us for planning or other non-urgent questions. For an on-site emergency, contact venue medical or security staff immediately."
+    text="Email us about event planning, volunteering, donations or other non-urgent questions."
     compact
-  />
+  >
+    <p slot="actions" class="contact-email"><a href={site.forms.contact}>{site.email}</a></p>
+  </PageHero>
 
-  <section class="section">
+  <div class="section-tight">
     <div class="site-container contact-layout">
-      <p class="contact-email">You can also write directly to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
-      <div class="contact-paths">
-        {
-          contactPaths.map((path) => (
-            <Card icon={path.icon} class="service-card">
-              <h2>{path.title}</h2>
-              <p>{path.text}</p>
-              <Button variant="ghost" size="sm" href={path.href} ariaLabel={`${path.label}: ${path.title}`}>{path.label}</Button>
-            </Card>
-          ))
-        }
-      </div>
-    </div>
-  </section>
+      <section class="notice event-contact" aria-labelledby="help-at-an-event">
+        <h2 id="help-at-an-event">Help at an event</h2>
+        <p>{emergencyGuidance}</p>
+        <p>To find the sanctuary, ask venue staff where it is and when it’s open.</p>
+      </section>
 
-  <section class="section-tight">
-    <div class="site-container notice">
-      If you’re at an event and can’t find the sanctuary, ask venue staff, security or production to help you reach us. If someone may need medical care, seek medical help first.
+      <Card icon="map" class="service-card event-contact">
+        <h2>Planning an event?</h2>
+        <p class="prose">Tell us the date, location, expected attendance and support you need. The <a href={withBase("/organizers/#event-details")}>event planning checklist</a> covers what to include.</p>
+        <Button variant="ghost" size="sm" href={site.forms.partnership}>Email about your event</Button>
+      </Card>
     </div>
-  </section>
+  </div>
 </BaseLayout>
 
 <style>
-  .contact-layout { max-width: 64rem; }
-  .contact-paths { display: grid; gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .contact-email { margin-bottom: 24px; overflow-wrap: anywhere; }
-  .contact-email a { color: var(--link-strong); text-decoration: underline; }
+  .contact-layout { display: grid; gap: 24px; }
+  .contact-email { margin: 0; overflow-wrap: anywhere; }
+  .contact-email a { color: var(--link-strong); font-weight: 750; text-decoration: underline; }
+  .event-contact { max-width: 46rem; }
 
-  .service-card h2 {
+  .event-contact h2 {
     font-size: 1.22rem;
     margin: 0 0 10px;
   }
 
-  .service-card p {
+  .event-contact p {
     color: var(--muted);
-    margin-bottom: 16px;
   }
 
-  .service-card :global(.button) {
-    align-self: flex-start;
-    margin-top: auto;
-    overflow-wrap: anywhere;
-  }
-
-  @media (max-width: 760px) {
-    .contact-paths { grid-template-columns: 1fr; }
-  }
+  .event-contact p + p { margin-top: .6rem; }
+  .event-contact :global(.button) { align-self: flex-start; margin-top: 1rem; }
 </style>

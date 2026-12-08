@@ -1,5 +1,5 @@
 ---
-import { site } from "../data/site";
+import { emergencyGuidance, site, supportNavItem } from "../data/site";
 import { withBase } from "../utils/paths";
 import { Image } from "astro:assets";
 import logo from "../../public/assets/sjslogo.png";
@@ -8,6 +8,7 @@ const footerGroups = [
   {
     title: "Explore",
     links: [
+      supportNavItem,
       { label: "About SJS", href: "/about/" },
       { label: "Model of Care", href: "/model/" },
       { label: "Resources", href: "/resources/" },
@@ -28,7 +29,6 @@ const footerGroups = [
     title: "Partner",
     links: [
       { label: "For Event Organizers", href: "/organizers/" },
-      { label: "Impact", href: "/impact/" },
       { label: "Contact", href: "/contact/" },
       { label: "Heartland Transpersonal Alliance", href: site.parentOrg.url, external: true }
     ]
@@ -89,7 +89,7 @@ const footerGroups = [
           &copy; {new Date().getFullYear()} {site.name}. {site.nonprofit}
         </p>
         <p>
-          We offer education and peer support. We don’t provide medical treatment, psychotherapy or legal advice, and we don’t endorse substance use. In an emergency, call 911 or contact on-site medical or security staff.
+          We offer education and peer support. We don’t provide medical treatment, psychotherapy or legal advice, and we don’t endorse substance use. {emergencyGuidance}
         </p>
       </div>
     </div>

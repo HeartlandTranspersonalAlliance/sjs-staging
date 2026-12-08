@@ -1,33 +1,5 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import PageHero from "../components/PageHero.astro";
-import { featuredEvent } from "../data/site";
-import { withBase } from "../utils/paths";
-
+import SectionRedirect from "../components/SectionRedirect.astro";
 ---
 
-<BaseLayout title="Impact" description="Field recaps from SJS event deployments.">
-  <PageHero
-    title="SJS event recaps"
-    text="See what our volunteers did at Cosmic Kinection and Getter."
-    art="impact"
-  />
-
-  <section class="section-tight band">
-    <div class="site-container split-grid">
-      <div class="centered-copy">
-        <p class="eyebrow">Field recap</p>
-        <h2>{featuredEvent.title}</h2>
-      </div>
-      <div class="prose">
-        <p>
-          We staffed the sanctuary around the clock in {featuredEvent.location} from Thursday, June 4 through the morning of Sunday, June 7, 2026.
-        </p>
-        <div class="button-row">
-          <a class="button button-primary" href={withBase(featuredEvent.href)}>Read the Cosmic Kinection recap</a>
-          <a class="button button-ghost" href={withBase("/news/getter/")}>Read the Getter recap</a>
-        </div>
-      </div>
-    </div>
-  </section>
-</BaseLayout>
+<SectionRedirect title="Event recaps" path="/news/" fragment="event-recaps" />

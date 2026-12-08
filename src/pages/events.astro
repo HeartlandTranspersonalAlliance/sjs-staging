@@ -18,7 +18,7 @@ const eventTypes = [
   },
   {
     icon: "clipboard",
-    title: "Harm-reduction trainings",
+    title: "Training for groups",
     status: "Available by request",
     text: "Opioid overdose response (naloxone), CPR and peer support training for groups, organizations and communities.",
     href: "/training/",
@@ -28,39 +28,43 @@ const eventTypes = [
     icon: "home",
     title: "Festival outreach",
     status: "Planned with organizers",
-    text: "Sanctuary support, education, fentanyl reagent testing, and on-site coordination with organizers, medical teams, security, and production staff.",
+    text: "We staff a quiet sanctuary, share harm reduction information and coordinate with event teams. Fentanyl testing is available at some events.",
     href: "/organizers/",
     label: "Plan outreach"
   }
 ];
 ---
 
-<BaseLayout title="Events" description="SJS event formats, recent field work, trainings, and ways to get involved.">
+<BaseLayout title="Events" description="Find upcoming Safe Journey Sanctum events, past recaps and ways to get involved.">
   <PageHero
-    title="Events and training"
-    text="We support festivals, concerts and community gatherings. Between events, you can ask about training or integration circles."
-    art="events"
-  />
+    title="Events"
+    text="We set up sanctuaries at festivals, concerts and community gatherings."
+    image="/assets/events/field/festival-setup-day.jpg"
+    imageAlt="Daytime festival grounds with tents and a tree-covered ridge, viewed from the sanctuary area"
+    imageCaption="A daytime view of the festival grounds from the sanctuary"
+  >
+    <div slot="actions" class="notice empty-events">
+      <IconBadge name="calendar" />
+      <div>
+        <strong>No upcoming dates are confirmed</strong>
+        <p>We’ll post confirmed dates here.</p>
+        <Button variant="ghost" size="sm" href={site.forms.contact}>Email for event updates</Button>
+      </div>
+    </div>
+  </PageHero>
 
   <section class="section">
     <div class="site-container">
-      <div class="notice empty-events">
-        <IconBadge name="calendar" />
-        <div>
-          <strong>No upcoming dates are confirmed</strong>
-          <p>
-            We’ll post confirmed dates here. You can email us for updates.
-          </p>
-          <Button variant="ghost" size="sm" href={site.forms.contact}>Email for updates</Button>
-        </div>
-      </div>
       <article class="surface field-event-card" id="recent-work">
         <div>
-          <p class="post-meta">Recent event / {featuredEvent.dateLabel}</p>
+          <p class="post-meta">Past event · {featuredEvent.dateLabel}</p>
           <h2>{featuredEvent.title}</h2>
           <p>{featuredEvent.location} · {featuredEvent.summary}</p>
         </div>
-        <a class="button button-ghost" href={withBase(featuredEvent.href)}>Read the field recap</a>
+        <div class="button-row">
+          <Button variant="ghost" href={featuredEvent.href}>Read the Cosmic Kinection recap</Button>
+          <Button variant="ghost" href="/news/">See more event recaps</Button>
+        </div>
       </article>
       <div class="card-grid event-grid">
         {
@@ -84,11 +88,11 @@ const eventTypes = [
       </div>
       <div class="prose">
         <p>
-          Tell us what kind of support your event needs. You can also apply to help staff a future event.
+          Tell us what kind of support your event needs, or learn what volunteering involves.
         </p>
         <div class="button-row">
-          <Button variant="primary" href="/volunteer/">Apply to volunteer</Button>
-          <Button variant="ghost" href="/organizers/">Ask about event support</Button>
+          <Button variant="primary" href="/organizers/#event-details">Ask about event support</Button>
+          <Button variant="ghost" href="/volunteer/#before-you-apply">See volunteer requirements</Button>
         </div>
       </div>
     </div>
@@ -105,7 +109,6 @@ const eventTypes = [
     display: flex;
     gap: 24px;
     justify-content: space-between;
-    margin-top: 24px;
     padding: 24px;
   }
 
@@ -123,7 +126,10 @@ const eventTypes = [
     align-items: flex-start;
     display: flex;
     gap: 14px;
+    max-width: 30rem;
   }
+
+  .empty-events > div { min-width: 0; }
 
   .empty-events :global(.card-icon) {
     margin-bottom: 0;
@@ -172,7 +178,7 @@ const eventTypes = [
       flex-direction: column;
     }
 
-    .field-event-card .button {
+    .field-event-card .button-row {
       width: 100%;
     }
   }

@@ -1,63 +1,82 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
-import Card from "../components/ui/Card.astro";
-import IconBadge from "../components/ui/IconBadge.astro";
-import { carePrinciples, eventServices } from "../data/site";
+import Button from "../components/ui/Button.astro";
 import FieldPhoto from "../components/FieldPhoto.astro";
+import { carePrinciples, commitmentPath } from "../data/site";
+import { withBase } from "../utils/paths";
 ---
 
 <BaseLayout
   title="Our Model of Care"
-  description="The SJS approach to sanctuary setup, volunteer boundaries, escalation, and consent-first peer support."
+  description="What to expect at the sanctuary, how volunteers support guests, and how SJS works with event teams."
   image="/assets/events/ck2026/inside-sanctuary-night.jpeg"
 >
   <PageHero
-    title="How we support people at events"
-    text="If you’re overwhelmed or in a nonordinary state, you can stop by the sanctuary for a break. Here’s how our volunteers listen, offer choices and help you find more support when you need it."
-    art="events"
-  />
-
-  <section class="section">
-    <div class="site-container card-grid model-principles">
-      {
-        carePrinciples.map((principle) => (
-          <Card icon={principle.icon} class="service-card principle-card">
-            <h2>{principle.title}</h2>
-            <p>{principle.text}</p>
-          </Card>
-        ))
-      }
+    title="What to expect at the sanctuary"
+    text="You can take a break, sit somewhere quieter, draw, or talk with a volunteer. You can choose what feels useful while you’re there."
+    image="/assets/events/field/welcome-booth-night.jpg"
+    imageAlt="Volunteers inside the sanctuary beside the welcome table at night"
+    imageCaption="The sanctuary welcome table after dark"
+  >
+    <div slot="actions">
+      <Button variant="primary" href="/faq/#getting-support">Get support at an event</Button>
     </div>
-  </section>
+  </PageHero>
 
-  <section class="section-tight model-band">
-    <div class="site-container split-grid">
+  <section class="section-tight reading-surface" aria-labelledby="inside-the-sanctuary">
+    <div class="site-container">
       <div class="prose">
-        <h2>Inside the sanctuary</h2>
+        <h2 id="inside-the-sanctuary">Inside the sanctuary</h2>
         <p>
-          There’s soft flooring, gentle lighting and somewhere to sit or lie down. You can pick up a book, draw or use a grounding object. We look for a space that’s easy to find but gives you some privacy.
+          We set up soft flooring, gentle lighting and somewhere to sit or lie down. You can pick up a book or draw when
+          supplies are available. We look for a place that’s easy to find and gives you some privacy.
         </p>
+        <h3>What volunteers do</h3>
+        <p>
+          We can listen or help you find a quieter spot. You decide what your experience means. We can help connect you
+          with a trusted friend or event medical or security staff when you need their help.
+        </p>
+        <p><a href={withBase("/events/")}>See upcoming events</a>.</p>
       </div>
-      <FieldPhoto class="model-image" src="/assets/events/ck2026/inside-sanctuary-night.jpeg" alt="Blankets and cushions beneath string lights inside the sanctuary tent" />
     </div>
   </section>
 
-  <section class="section">
+  <section class="section-tight model-band" aria-labelledby="support-principles">
+    <div class="site-container">
+      <div class="prose">
+        <h2 id="support-principles">How we offer support</h2>
+        <dl class="principle-list">
+          {carePrinciples.map((principle) => (
+            <div>
+              <dt>{principle.title}</dt>
+              <dd>{principle.text}</dd>
+            </div>
+          ))}
+        </dl>
+        <p><a href={withBase(`${commitmentPath}#guests`)}>Read our commitments to guests</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight reading-surface" aria-labelledby="event-coordination">
     <div class="site-container two-grid">
       <div class="prose">
-        <IconBadge name="ear" />
-        <h2>What volunteers do</h2>
-        <p>
-          We can listen or help turn down the noise around you. We don’t tell you what your experience means or provide therapy. If you need medical, security or crisis support, we’ll contact the appropriate team promptly.
-        </p>
-      </div>
-      <Card icon="map" class="service-card">
-        <h2>How we work with event teams</h2>
+        <h2 id="event-coordination">How we work with event teams</h2>
         <ul class="content-list">
-          {eventServices.map((service) => <li>{service}</li>)}
+          <li>Before the event, we agree on who responds to which calls, how to reach each team, and when to bring another team in.</li>
+          <li>On shift, we follow that plan when guests need support from another team.</li>
+          <li>After the event, we talk through what worked and what needs to change.</li>
         </ul>
-      </Card>
+        <p><a href={withBase("/organizers/#services")}>See services and planning details for organizers</a>.</p>
+      </div>
+      <figure class="model-figure">
+        <FieldPhoto
+          class="model-image"
+          src="/assets/events/ck2026/outside-fire-sanctuary-night.jpeg"
+          alt="Looking out from the sanctuary tent toward festival lights and a bonfire"
+        />
+      </figure>
     </div>
   </section>
 </BaseLayout>
@@ -65,32 +84,32 @@ import FieldPhoto from "../components/FieldPhoto.astro";
 <style>
   .model-band {
     background: var(--linen);
-    border-bottom: 1px solid var(--line);
-    border-top: 1px solid var(--line);
+    border-block: 1px solid var(--line);
   }
 
-  .model-principles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .principle-list dt {
+    color: var(--ink);
+    font-weight: 800;
   }
 
-  .principle-card {
-    min-height: 210px;
+  .principle-list dd { margin: 0; }
+
+  .principle-list div + div {
+    border-block-start: 1px solid var(--line);
+    margin-block-start: .75rem;
+    padding-block-start: .75rem;
   }
 
-  :global(.model-image) {
-    aspect-ratio: 4 / 3;
+  .model-figure {
+    margin: 0;
+    max-width: 36rem;
+  }
+
+  .model-figure :global(.model-image) {
     border: 1px solid var(--line);
     border-radius: 12px;
-    box-shadow:
-      0 20px 60px var(--shadow),
-      0 0 0 8px rgb(169 112 221 / 0.08);
-    object-fit: cover;
+    display: block;
+    height: auto;
     width: 100%;
-  }
-
-  @media (max-width: 760px) {
-    .model-principles {
-      grid-template-columns: 1fr;
-    }
   }
 </style>
