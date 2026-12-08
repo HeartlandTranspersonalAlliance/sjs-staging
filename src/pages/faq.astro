@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import PageContents from "../components/PageContents.astro";
 import Button from "../components/ui/Button.astro";
-import { noTouchPolicy, site, sjsInsurance, volunteerBackgroundCheck, volunteerTraining } from "../data/site";
+import { emergencyGuidance, noTouchPolicy, site, sjsInsurance, volunteerBackgroundCheck, volunteerTraining } from "../data/site";
 import { withBase } from "../utils/paths";
 
 interface FaqItem {
@@ -12,19 +12,21 @@ interface FaqItem {
   related?: { href: string; label: string };
 }
 
-const faqGroups: { title: string; faqs: FaqItem[] }[] = [
+const faqGroups: { id: string; title: string; intro?: string; faqs: FaqItem[] }[] = [
   {
-    title: "Getting Support",
+    id: "getting-support",
+    title: "Getting support",
+    intro: "At an event where SJS is working, ask venue staff where to find the sanctuary and when it’s open. You can stop by for free peer support.",
     faqs: [
       {
         question: "What is Safe Journey Sanctum?",
         answer:
-          "We set up a quieter place at festivals, concerts and community events. If you feel overwhelmed, distressed or disoriented, you can stop by and choose what support you want."
+          "We set up a quieter place at festivals, concerts and community events. Trained volunteers are there to listen and help you find the support you want."
       },
       {
         question: "What is peer support?",
         answer:
-          "A peer support volunteer can sit with you and listen without judgment. They can help reduce stimulation, find trusted friends or walk with you to another source of support."
+          "A volunteer can sit with you and listen without judgment. They can help you find a quieter spot, a friend you trust, or event medical staff if you need care."
       },
       {
         question: "Do I have to be on psychedelics or other substances to ask for support?",
@@ -32,19 +34,21 @@ const faqGroups: { title: string; faqs: FaqItem[] }[] = [
           "No. You can ask for a quieter place, someone to sit with you, or help getting oriented. Volunteers won’t assume you’ve taken anything."
       },
       {
-        question: "What might support look like at an event?",
+        question: "What can I do at the sanctuary?",
         answer:
-          "We can sit with you, listen or help you feel more grounded. You can also ask about harm reduction or take a break in a quieter spot if one is available. If you need someone else, we can help you connect with a friend or another event team."
+          "Take a break, draw, talk with a volunteer, or ask how to reduce risks related to substance use.",
+        related: { href: "/model/", label: "See what to expect at the sanctuary." }
       }
     ]
   },
   {
-    title: "Scope and Safety",
+    id: "scope-and-safety",
+    title: "Scope and safety",
     faqs: [
       {
         question: "What can SJS help with?",
         answer:
-          "You can ask us for support if you’re panicking, overstimulated or having a difficult or nonordinary experience. We can help you get oriented, talk through what might feel helpful and connect you with other support."
+          "You can ask us for support if you’re panicking, disoriented, or overwhelmed by what’s happening around you. We can help you find a quieter place and talk through what might help."
       },
       {
         question: "What can SJS not provide?",
@@ -52,14 +56,15 @@ const faqGroups: { title: string; faqs: FaqItem[] }[] = [
           "We don’t diagnose or treat medical conditions, provide psychotherapy or clear anyone medically. We don’t act as security or law enforcement."
       },
       {
-        question: "Does SJS offer fentanyl reagent testing?",
+        question: "Does SJS offer testing for fentanyl?",
         answer:
-          "Yes. Ask us if we’re offering fentanyl reagent testing at your event. It depends on event approval, local requirements, staffing and supplies. Testing doesn’t make substance use safe or replace medical care."
+          "We can offer testing for fentanyl at some events. It depends on event approval, local requirements, staffing and supplies. Ask SJS whether testing is available at your event. Testing doesn’t make substance use safe or replace medical care."
       },
       {
         question: "When will SJS involve medical support?",
         answer:
-          "SJS involves medical support immediately for concerns such as unconsciousness, abnormal breathing, suspected overdose, chest pain, seizure, serious injury, heat illness, severe vomiting, pregnancy-related concerns, suicidality, or any situation where medical risk is unclear."
+          "We get medical help right away if someone has warning signs such as trouble breathing, a suspected overdose, a serious injury, pregnancy-related concerns, or a risk of suicide. We also call for help when we’re unsure about medical risk.",
+        related: { href: "/resources/#support-lines", label: "See warning signs and support lines." }
       },
       {
         question: "What happens if someone may be overdosing?",
@@ -74,7 +79,8 @@ const faqGroups: { title: string; faqs: FaqItem[] }[] = [
     ]
   },
   {
-    title: "Consent, Privacy, and Boundaries",
+    id: "consent-privacy-and-boundaries",
+    title: "Consent, privacy, and boundaries",
     faqs: [
       {
         question: "How do volunteers respect my boundaries?",
@@ -88,7 +94,7 @@ const faqGroups: { title: string; faqs: FaqItem[] }[] = [
       {
         question: "Is what I share confidential?",
         answer:
-          "We protect your privacy where we can. We avoid gossip, sharing unnecessary details, and photographing or recording people receiving support. We may need to share information for immediate safety, legal or mandatory reporting duties, event medical or security needs, or serious risk to the community."
+          "We protect your privacy and avoid photographing or recording people receiving support. We share details only when needed for medical care or safety, or when the law requires it."
       },
       {
         question: "Can a friend stay with me?",
@@ -98,37 +104,41 @@ const faqGroups: { title: string; faqs: FaqItem[] }[] = [
     ]
   },
   {
-    title: "Integration and Aftercare",
+    id: "integration-and-aftercare",
+    title: "Integration and aftercare",
     faqs: [
       {
-        question: "What is integration after a nonordinary experience?",
+        question: "What is integration?",
         answer:
-          "Integration means taking time to make sense of a psychedelic, emotional, spiritual or other nonordinary experience. You can decide what, if anything, you want to carry into everyday life."
+          "Integration means taking time to make sense of a psychedelic, emotional, spiritual, or other intense experience. You can decide what, if anything, you want to bring into everyday life."
       },
       {
         question: "What can integration look like?",
         answer:
-          "Integration can include rest, journaling, art, time in nature, gentle movement, talking with a trusted person, joining an integration circle, or working with a therapist or integration-informed clinician."
+          "You might rest, write about the experience, talk with someone you trust, or share your experience in an integration group."
       },
       {
         question: "What is the goal of integration?",
         answer:
-          "Take time to ask what feels helpful, safe and sustainable in everyday life. You don’t need to force a meaning or make major decisions right away. Question an insight before treating it as true."
+          "Notice what feels helpful in everyday life. Take time to revisit any insights before making major decisions."
       },
       {
         question: "Where can I find ongoing integration support?",
         answer:
-          "Kansas City readers can look for the Kansas City Integration Circle. St. Louis readers can contact the Psychedelic Society of St. Louis. The Global Psychedelic Society also maintains a worldwide directory of psychedelic societies and community resources."
+          "Our Resources page links to integration groups in Kansas City and St. Louis and to a directory of community groups.",
+        related: { href: "/resources/#integration", label: "Find ongoing integration support." }
       }
     ]
   },
   {
-    title: "Event Organizers",
+    id: "event-organizers",
+    title: "Event organizers",
     faqs: [
       {
         question: "Can SJS support my event?",
         answer:
-          "We can talk through a quieter sanctuary space, peer support, overdose education and supplies when stocked. We plan alongside the teams already covering your event."
+          "We can plan a sanctuary, peer support, overdose education and supplies with the teams already covering your event. Supplies are available when stocked.",
+        related: { href: "/organizers/#services", label: "See services for event organizers." }
       },
       {
         question: "Is SJS insured?",
@@ -137,7 +147,8 @@ const faqGroups: { title: string; faqs: FaqItem[] }[] = [
       {
         question: "What does SJS need from an event?",
         answer:
-          "Useful planning details include the event date, location, expected attendance, event type, hours of operation, existing medical and security contacts, venue layout, known risks, and the support being requested."
+          "Start with the event date, location, expected attendance, and what kind of support you need.",
+        related: { href: "/organizers/#event-details", label: "See the event inquiry checklist." }
       },
       {
         question: "What kind of space works best?",
@@ -152,12 +163,14 @@ const faqGroups: { title: string; faqs: FaqItem[] }[] = [
     ]
   },
   {
-    title: "Volunteering and Training",
+    id: "volunteering-and-training",
+    title: "Volunteering and training",
     faqs: [
       {
         question: "Can anyone volunteer with SJS?",
         answer:
-          "You must be 21 or older to volunteer. If you share our approach to peer support, you’re welcome to apply. Volunteers complete onboarding, ask for consent, protect confidentiality, communicate calmly and stay within their role."
+          "You must be 21 or older to volunteer. Volunteers complete onboarding, ask for consent, respect people’s privacy, communicate calmly and stay within their role.",
+        related: { href: "/volunteer/#before-you-apply", label: "See the volunteer requirements." }
       },
       {
         question: "How much time does volunteering take?",
@@ -181,7 +194,7 @@ const faqGroups: { title: string; faqs: FaqItem[] }[] = [
       {
         question: "What does SJS training emphasize?",
         answer: "Volunteers learn to ask for consent, help people feel grounded, and recognize when to call for medical or other help.",
-        related: { href: "/training/", label: "See what volunteers learn." }
+        related: { href: "/volunteer/#volunteer-training", label: "See how we prepare volunteers." }
       },
       {
         question: "What is expected of volunteers during a shift?",
@@ -192,7 +205,6 @@ const faqGroups: { title: string; faqs: FaqItem[] }[] = [
   }
 ];
 
-const groupId = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 ---
 
 <BaseLayout title="FAQ" description="Frequently asked questions about SJS peer support, safety boundaries, integration, volunteering, and event partnerships.">
@@ -202,35 +214,24 @@ const groupId = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-
     art="resources"
   />
 
-  <PageContents
-    items={[
-      { label: "Start here", href: "#faq-note-title" },
-      { label: "Getting support", href: "#getting-support" },
-      { label: "Scope and safety", href: "#scope-and-safety" },
-      { label: "Privacy and boundaries", href: "#consent-privacy-and-boundaries" },
-      { label: "Integration", href: "#integration-and-aftercare" },
-      { label: "Organizers", href: "#event-organizers" },
-      { label: "Volunteering", href: "#volunteering-and-training" }
-    ]}
-  />
-
-  <section class="section faq-intro" aria-labelledby="faq-note-title">
-    <div class="site-container split-grid">
-      <div>
+  <section class="section-tight faq-intro" aria-labelledby="faq-note-title">
+    <div class="site-container">
+      <div class="prose">
         <h2 id="faq-note-title">Peer support and emergency care</h2>
+        <p>{emergencyGuidance}</p>
       </div>
-      <p>
-        If there is immediate danger or a medical emergency, call 911 or contact on-site medical or security staff first. We can offer grounding and help connect you with the team you need.
-      </p>
     </div>
   </section>
+
+  <PageContents items={faqGroups.map(({ id, title }) => ({ label: title, href: `#${id}` }))} />
 
   <section class="section faq-section">
     <div class="site-container faq-shell">
       {
         faqGroups.map((group) => (
-          <section class="faq-group" aria-labelledby={groupId(group.title)}>
-            <h2 id={groupId(group.title)}>{group.title}</h2>
+          <section class="faq-group" aria-labelledby={group.id}>
+            <h2 id={group.id}>{group.title}</h2>
+            {group.intro && <p class="prose faq-group-intro">{group.intro}</p>}
             <div class="faq-list">
               {
                 group.faqs.map((item) => (
@@ -259,7 +260,7 @@ const groupId = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-
       </div>
       <div class="cta-actions">
         <Button href={site.forms.partnership} variant="amber">Email event details</Button>
-        <Button href={site.forms.volunteer} variant="ghost">Apply to volunteer</Button>
+        <Button href="/volunteer/#before-you-apply" variant="ghost">See volunteer requirements</Button>
       </div>
     </div>
   </section>
@@ -273,30 +274,31 @@ const groupId = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-
     border-top: 1px solid var(--line);
   }
 
-  .faq-intro h2,
   .faq-cta h2 {
     margin: 0;
   }
 
-  .faq-intro p,
-  .faq-cta p {
-    color: var(--muted);
-    margin: 0;
+  .faq-intro h2 {
+    margin: 0 0 0.5rem;
   }
 
   .faq-section {
-    padding-top: 72px;
+    padding-top: clamp(1rem, 4vw, 2rem);
   }
 
   .faq-shell {
     display: grid;
-    gap: 48px;
-    max-width: 960px;
+    gap: clamp(2rem, 5vw, 3rem);
+    grid-template-columns: minmax(0, 60rem);
   }
 
   .faq-group h2 {
     font-size: var(--type-section-title);
     margin: 0 0 18px;
+  }
+
+  .faq-group-intro {
+    margin: 0 0 1rem;
   }
 
   .faq-list {
@@ -317,7 +319,9 @@ const groupId = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-
     font-size: 1.08rem;
     font-weight: 850;
     list-style: none;
-    padding: 20px 24px;
+    overflow-wrap: anywhere;
+    padding: 1rem 3rem 1rem 1.25rem;
+    position: relative;
   }
 
   summary:focus-visible {
@@ -332,9 +336,10 @@ const groupId = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-
   summary::after {
     color: var(--amber);
     content: "+";
-    float: right;
     font-family: "Source Sans 3", Aptos, sans-serif;
     font-weight: 900;
+    position: absolute;
+    right: 1.25rem;
   }
 
   details[open] summary::after {
@@ -344,7 +349,8 @@ const groupId = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-
   details p {
     border-top: 1px solid var(--line);
     color: var(--muted);
-    padding: 18px 24px 22px;
+    overflow-wrap: anywhere;
+    padding: 1rem 1.25rem;
   }
 
   details p a {
@@ -361,14 +367,6 @@ const groupId = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-
   }
 
   @media (max-width: 760px) {
-    .faq-section {
-      padding-top: 56px;
-    }
-
-    .faq-shell {
-      gap: 36px;
-    }
-
     .cta-actions {
       justify-content: flex-start;
     }

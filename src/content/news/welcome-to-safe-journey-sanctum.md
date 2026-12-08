@@ -9,6 +9,6 @@ category: "news"
 
 We started Safe Journey Sanctum to give people somewhere quiet to go at festivals, concerts and other live events. Our volunteers offer trauma-informed peer support for people in nonordinary states.
 
-Come sit with us if you need a break or want someone to listen. You decide what support you want. We share evidence-informed harm reduction information without telling you how to make sense of your experience.
+Come sit with us if you need a break or want someone to listen. You decide what support you want. We share evidence-informed harm reduction information and give you space to make sense of your experience. Read [what to expect at the sanctuary](../../faq/#getting-support).
 
-You’ll find event announcements, volunteer opportunities, educational resources and updates from our team here.
+We’ll share event announcements, volunteer opportunities and updates from our team here. Browse our [harm reduction resources](../../resources/) for practical guidance and places to find support.

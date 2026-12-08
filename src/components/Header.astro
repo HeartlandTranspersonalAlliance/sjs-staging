@@ -1,11 +1,14 @@
 ---
-import { navItems, secondaryNavItems, site } from "../data/site";
+import { navItems, secondaryNavItems, site, supportNavItem } from "../data/site";
 import Icon from "./Icon.astro";
 import { withBase, withoutBase } from "../utils/paths";
 import { Image } from "astro:assets";
 import logo from "../../public/assets/sjslogo.png";
 
 const currentPath = withoutBase(Astro.url.pathname);
+const primaryNavItems = [supportNavItem, ...navItems];
+const volunteerNavItem = { label: "Volunteer", href: "/volunteer/" };
+const mobileNavItems = [...primaryNavItems, volunteerNavItem, ...secondaryNavItems];
 
 function isCurrentPage(href: string): boolean {
   const normalizedHref = href.endsWith("/") ? href : `${href}/`;
@@ -25,7 +28,7 @@ function isCurrentPage(href: string): boolean {
 
     <div class="desktop-links" role="group" aria-label="Main pages">
       {
-        navItems.map((item) => (
+        primaryNavItems.map((item) => (
           <a href={withBase(item.href)} aria-current={isCurrentPage(item.href) ? "page" : undefined}>
             {item.label}
           </a>
@@ -51,7 +54,7 @@ function isCurrentPage(href: string): boolean {
     </div>
 
     <div class="nav-actions">
-      <a class="nav-volunteer" href={withBase("/volunteer/")} aria-current={isCurrentPage("/volunteer/") ? "page" : undefined}>Volunteer</a>
+      <a class="nav-volunteer" href={withBase(volunteerNavItem.href)} aria-current={isCurrentPage(volunteerNavItem.href) ? "page" : undefined}>{volunteerNavItem.label}</a>
 
       <details class="mobile-menu">
         <summary role="button" aria-label="Navigation menu" aria-controls="mobile-navigation">
@@ -60,25 +63,16 @@ function isCurrentPage(href: string): boolean {
         </summary>
         <div class="mobile-panel" id="mobile-navigation">
           {
-            navItems.map((item) => (
-              <a href={withBase(item.href)} aria-current={isCurrentPage(item.href) ? "page" : undefined}>
+            mobileNavItems.map((item) => (
+              <a
+                class:list={{ "mobile-volunteer": item === volunteerNavItem }}
+                href={withBase(item.href)}
+                aria-current={isCurrentPage(item.href) ? "page" : undefined}
+              >
                 {item.label}
               </a>
             ))
           }
-          <details class="mobile-secondary">
-            <summary role="button" aria-controls="mobile-secondary-navigation">More about SJS</summary>
-            <div id="mobile-secondary-navigation">
-              {secondaryNavItems.map((item) => (
-                <a href={withBase(item.href)} aria-current={isCurrentPage(item.href) ? "page" : undefined}>
-                  {item.label}
-                </a>
-              ))}
-            </div>
-          </details>
-          <div class="mobile-ctas">
-            <a href={withBase("/volunteer/")}>Volunteer with SJS</a>
-          </div>
         </div>
       </details>
     </div>
@@ -93,10 +87,11 @@ function isCurrentPage(href: string): boolean {
   const syncDisclosureState = (menu: HTMLDetailsElement) => {
     menu.querySelector<HTMLElement>(":scope > summary")?.setAttribute("aria-expanded", String(menu.open));
   };
-  const closeMenus = () => document.querySelectorAll<HTMLDetailsElement>(".site-header details[open]").forEach(menu => {
+  const closeMenu = (menu: HTMLDetailsElement) => {
     menu.open = false;
     syncDisclosureState(menu);
-  });
+  };
+  const closeMenus = () => document.querySelectorAll<HTMLDetailsElement>(".site-header details[open]").forEach(closeMenu);
   const boundMenus = new WeakSet<HTMLDetailsElement>();
   const syncDisclosureStates = () => document.querySelectorAll<HTMLDetailsElement>(".site-header details").forEach(menu => {
     if (boundMenus.has(menu)) return;
@@ -121,17 +116,17 @@ function isCurrentPage(href: string): boolean {
     closeMenus();
   });
   document.addEventListener("click", event => {
-    if (event.target instanceof Element && !event.target.closest(".mobile-menu, .more-menu")) closeMenus();
+    if (event.target instanceof Element &&
+        (!event.target.closest(".mobile-menu, .more-menu") || event.target.closest("a[href]"))) closeMenus();
   });
   document.addEventListener("focusin", event => {
     document.querySelectorAll<HTMLDetailsElement>(".site-header details[open]").forEach(menu => {
       if (event.target instanceof Node && !menu.contains(event.target)) {
-        menu.open = false;
-        syncDisclosureState(menu);
+        closeMenu(menu);
       }
     });
   });
-  window.matchMedia("(max-width: 1200px)").addEventListener("change", closeMenus);
+  window.matchMedia("(min-width: 1024px)").addEventListener("change", closeMenus);
 </script>
 
 <style>
@@ -337,7 +332,6 @@ function isCurrentPage(href: string): boolean {
   .nav-actions {
     align-items: center;
     display: flex;
-    gap: 10px;
   }
 
   .nav-volunteer {
@@ -349,6 +343,7 @@ function isCurrentPage(href: string): boolean {
     min-height: 44px;
     padding: 9px 1.5rem;
     text-decoration: none;
+    white-space: nowrap;
     transition:
       background-color 180ms ease,
       transform 180ms ease;
@@ -394,6 +389,13 @@ function isCurrentPage(href: string): boolean {
     display: none;
   }
 
+  .mobile-menu summary:hover,
+  .mobile-menu[open] summary {
+    background: var(--nav-hover-bg);
+    border-color: var(--nav-hover-border);
+    color: var(--nav-hover-text);
+  }
+
   .mobile-panel {
     background: var(--linen);
     border: 1px solid var(--line);
@@ -412,15 +414,14 @@ function isCurrentPage(href: string): boolean {
     box-sizing: border-box;
   }
 
-  .mobile-secondary > summary { display: list-item; width: auto; border: 0; border-radius: 0; background: none; padding: 10px 12px; min-height: 0; list-style: disclosure-closed inside; }
-  .mobile-secondary[open] > summary { list-style-type: disclosure-open; }
-  .mobile-secondary a { display: block; padding-left: 24px; font-weight: 600; }
-
   .mobile-panel a {
+    align-items: center;
     border-radius: 6px;
     color: var(--ink);
+    display: flex;
     font-weight: 800;
-    padding: 10px 12px;
+    min-height: 44px;
+    padding: 8px 12px;
     text-decoration: none;
   }
 
@@ -430,22 +431,30 @@ function isCurrentPage(href: string): boolean {
     color: var(--nav-active-text);
   }
 
-  .mobile-ctas {
-    border-top: 1px solid var(--line);
-    display: grid;
-    gap: 4px;
-    margin-top: 8px;
-    padding-top: 8px;
+  .mobile-panel .mobile-volunteer {
+    background: var(--amber);
+    color: #170f08;
+    margin-bottom: 8px;
   }
 
-  @media (max-width: 1200px) {
-    .desktop-links {
+  .mobile-panel .mobile-volunteer:hover {
+    background: var(--amber-strong);
+  }
+
+  .nav-volunteer[aria-current="page"],
+  .mobile-panel .mobile-volunteer[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  @media (width < 1024px) {
+    .desktop-links,
+    .nav-volunteer {
       display: none;
     }
 
     .mobile-menu {
       display: block;
-      justify-self: end;
     }
   }
 
@@ -457,10 +466,6 @@ function isCurrentPage(href: string): boolean {
     .brand span {
       max-width: 160px;
       overflow-wrap: anywhere;
-    }
-
-    .nav-volunteer {
-      display: none;
     }
   }
 </style>

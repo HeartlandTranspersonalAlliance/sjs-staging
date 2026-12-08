@@ -1,124 +1,41 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
-import Icon from "../components/Icon.astro";
-import { site, trainingTopics, volunteerTraining } from "../data/site";
-import { withBase } from "../utils/paths";
-
-const trainingFlow = [
-  {
-    icon: "clipboard",
-    title: "Onboarding",
-    text: "Learn what the role covers, where confidentiality ends and how we work with event teams."
-  },
-  {
-    icon: "message",
-    title: "Practice",
-    text: "Practice how to ask for consent, help people feel grounded, and de-escalate tense situations. Learn to take incident notes and connect guests with other teams."
-  },
-  {
-    icon: "map",
-    title: "At the event",
-    text: "Review shift duties, supplies and how to call for help. Meet afterward to talk through what happened."
-  }
-];
+import Button from "../components/ui/Button.astro";
+import { site, volunteerTraining } from "../data/site";
 ---
 
 <BaseLayout title="Training" description="Opioid overdose response (naloxone), CPR, and peer support training available by request for groups, organizations, and communities.">
   <PageHero
-    title="Harm reduction and peer-support training"
-    text="We offer training by request for groups, organizations and communities."
+    title="Training for groups"
+    text="Groups, organizations and communities can request training in these topics."
     image="/assets/events/ck2026/inside-sanctuary-night.jpeg"
     imageAlt="Blankets and cushions beneath string lights inside the sanctuary tent"
-  />
-
-  <section class="section-tight">
-    <div class="site-container split-grid">
-      <div>
-        <h2>Training options</h2>
-        <a class="button button-primary" href={`mailto:${site.email}?subject=SJS%20training%20inquiry`}>Request training</a>
-      </div>
+  >
+    <div slot="actions" class="group-training">
       <ul class="content-list training-options">
         <li>Opioid overdose response (naloxone)</li>
         <li>CPR</li>
         <li>Peer support</li>
       </ul>
+      <Button variant="primary" href={`mailto:${site.email}?subject=SJS%20training%20inquiry`}>
+        Request group training
+      </Button>
     </div>
-  </section>
+  </PageHero>
 
-  <section class="section">
-    <div class="site-container section-heading">
-      <h2>Volunteer preparation</h2>
-      <p>{volunteerTraining}</p>
-    </div>
-    <div class="site-container card-grid">
-      {
-        trainingFlow.map((step) => (
-          <article class="surface service-card">
-            <span class="card-icon" aria-hidden="true"><Icon name={step.icon} /></span>
-            <h3>{step.title}</h3>
-            <p>{step.text}</p>
-          </article>
-        ))
-      }
-    </div>
-  </section>
-
-  <section class="section-tight training-band">
+  <section class="section-tight">
     <div class="site-container">
-      <h2>What volunteers learn</h2>
-      <ul class="topic-grid" role="list">
-        {trainingTopics.map((topic) => <li>{topic}</li>)}
-      </ul>
-      <div class="button-row">
-        <a class="button button-primary" href={site.forms.volunteer}>Apply to volunteer</a>
-        <a class="button button-ghost" href={withBase("/volunteer/")}>See volunteer roles</a>
+      <div class="prose">
+        <h2>Volunteer preparation</h2>
+        <p>If you join the SJS volunteer team, you’ll train for sanctuary shifts. {volunteerTraining}</p>
+        <Button variant="ghost" href="/volunteer/#before-you-apply">See volunteer requirements and preparation</Button>
       </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
+  .group-training { display: grid; gap: 1rem; justify-items: start; }
   .training-options li { font-weight: 700; }
-  .service-card h3 {
-    font-size: 1.22rem;
-    margin: 0 0 10px;
-  }
-
-  .service-card p {
-    color: var(--muted);
-  }
-
-  .training-band {
-    background: var(--linen);
-    border-bottom: 1px solid var(--line);
-    border-top: 1px solid var(--line);
-  }
-
-  .training-band h2 {
-    margin: 8px 0 22px;
-  }
-
-  .topic-grid {
-    display: grid;
-    gap: 10px;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin: 0 0 24px;
-    padding: 0;
-    list-style: none;
-  }
-
-  .topic-grid li {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    font-weight: 800;
-    padding: 14px;
-  }
-
-  @media (max-width: 760px) {
-    .topic-grid {
-      grid-template-columns: 1fr;
-    }
-  }
 </style>

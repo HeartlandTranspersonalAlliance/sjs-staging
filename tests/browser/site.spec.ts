@@ -53,26 +53,40 @@ test('keyboard navigation and volunteer journey', async ({ page }, testInfo) => 
   await expect(page.getByRole('heading', { name: 'Before you apply' })).toBeInViewport();
   await expect(page.locator('a[href="https://forms.gle/iZt6DJF9YRQfXHHx5"]').first()).toBeVisible();
   await page.goto(base + 'donate/');
+  await expect(page.getByRole('link', { name: 'Ask about donating' })).toBeInViewport();
   await expect(page.locator('main a[href*="heartlandta.org"]').first()).toBeVisible();
 });
 
 test('homepage volunteer journey and navigation at layout boundaries', async ({ page }) => {
   for (const viewport of [
-    { width: 320, height: 640 }, { width: 900, height: 800 },
-    { width: 1200, height: 800 }, { width: 1201, height: 800 },
+    { width: 320, height: 640 }, { width: 390, height: 844 },
+    { width: 900, height: 800 }, { width: 901, height: 800 },
+    { width: 1023, height: 800 }, { width: 1024, height: 800 },
     { width: 1280, height: 320 }
   ]) {
     await page.setViewportSize(viewport);
     await page.goto(base);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBeTruthy();
-    if (viewport.width > 480) await expect(page.locator('.nav-volunteer')).toBeVisible();
-    else await expect(page.locator('.home-hero').getByRole('link', { name: 'Volunteer with SJS', exact: true })).toBeVisible();
-    const disclosure = page.locator(viewport.width <= 1200 ? '.mobile-menu > summary' : '.more-menu > summary');
+    const mobileMenu = viewport.width < 1024;
+    const primaryLinks = ['Get support', 'Resources', 'For organizers', 'Volunteer'];
+    if (!mobileMenu) {
+      const header = page.getByRole('navigation', { name: 'Primary navigation' });
+      for (const name of primaryLinks) {
+        await expect(header.getByRole('link', { name, exact: true })).toBeInViewport();
+      }
+    }
+    const disclosure = page.locator(mobileMenu ? '.mobile-menu > summary' : '.more-menu > summary');
     await disclosure.click();
-    const panel = page.locator(viewport.width <= 1200 ? '.mobile-panel' : '.more-panel');
+    const panel = page.locator(mobileMenu ? '.mobile-panel' : '.more-panel');
     await expect(panel).toBeVisible();
+    if (mobileMenu) {
+      const choices = await panel.getByRole('link').allTextContents();
+      expect(choices.slice(0, 4).map(choice => choice.trim())).toEqual(primaryLinks);
+      for (const name of primaryLinks) {
+        await expect(panel.getByRole('link', { name, exact: true })).toBeInViewport({ ratio: 1 });
+      }
+    }
     const donate = panel.getByRole('link', { name: 'Donate', exact: true });
-    if (viewport.width <= 1200) await panel.locator('.mobile-secondary > summary').click();
     await donate.scrollIntoViewIfNeeded();
     await expect(donate).toBeInViewport();
     await page.keyboard.press('Escape');
@@ -85,20 +99,74 @@ test('homepage volunteer journey and navigation at layout boundaries', async ({ 
 });
 
 test('volunteer entry point works without JavaScript', async ({ browser }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false });
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 320, height: 640 } });
   const page = await context.newPage();
   await page.goto(`http://127.0.0.1:4343${base}`);
-  await page.locator('.home-hero').getByRole('link', { name: 'Volunteer with SJS', exact: true }).click();
+  await page.locator('.mobile-menu > summary').click();
+  await page.locator('.mobile-panel').getByRole('link', { name: 'Volunteer', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Volunteer with Safe Journey Sanctum');
   await context.close();
 });
 
-test('legacy article URLs resolve without JavaScript', async ({ browser }) => {
+test('reading pages put guidance and planning links within reach', async ({ page }) => {
+  await page.goto(base + 'resources/');
+  const contents = page.getByRole('navigation', { name: 'On this page' });
+  await expect(page.getByRole('link', { name: 'Call 911', exact: true })).toBeInViewport();
+  await expect(contents).toBeInViewport();
+  await expect(contents.getByRole('link')).toHaveCount(5);
+  await contents.locator('a[href="#difficult-experiences"]').click();
+  await expect(page).toHaveURL(base + 'resources/#difficult-experiences');
+  await expect(page.locator('#difficult-experiences:target h2')).toBeInViewport();
+
+  await page.goto(base + 'organizers/');
+  await expect(page.getByRole('link', { name: 'Email about your event', exact: true }).first()).toBeInViewport();
+  await contents.locator('a[href="#event-details"]').click();
+  await expect(page).toHaveURL(base + 'organizers/#event-details');
+  await expect(page.locator('#event-details:target')).toBeInViewport();
+});
+
+test('field photographs appear on their intended pages', async ({ page }) => {
+  for (const [route, photo] of [
+    ['organizers', 'finished-sanctuary-night'], ['volunteer', 'welcome-booth-volunteers'],
+    ['events', 'festival-setup-day'], ['resources', 'supplies-booth-detail'], ['model', 'welcome-booth-night'],
+  ]) {
+    await page.goto(`${base}${route}/`);
+    const image = page.locator(`main img[src*="${photo}"]`);
+    await expect(image).toBeVisible();
+    await expect(image).toHaveAttribute('alt', /\S/);
+    await expect(image).toHaveAttribute('srcset', /\S/);
+  }
+});
+
+test('text enlargement keeps critical pages within the viewport', async ({ page }) => {
+  for (const [route, width] of [
+    ['volunteer/', 320], ['volunteer/', 390], ['faq/', 320],
+    ['resources/', 320], ['resources/', 768], ['donate/', 390],
+  ] as const) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(base + route);
+    await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), `${route} at ${width}px`).toBeLessThanOrEqual(width + 1);
+  }
+});
+
+test('legacy article and section URLs resolve without JavaScript', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  for (const slug of ['getter', 'welcome-to-safe-journey-sanctum']) {
-    await page.goto(`http://127.0.0.1:4343${base}${slug}/`);
-    await expect(page).toHaveURL(`http://127.0.0.1:4343${base}news/${slug}/`);
+  const siteRoot = `http://127.0.0.1:4343${base}`;
+  for (const slug of ['getter', 'welcome-to-safe-journey-sanctum', 'cosmic-kinection-2026']) {
+    await page.goto(`${siteRoot}${slug}/`);
+    await expect(page).toHaveURL(`${siteRoot}news/${slug}/`);
+  }
+  for (const [previous, current, fragment] of [
+    ['why-sjs/', 'organizers/', 'services'],
+    ['why-sjs/#capabilities', 'organizers/', 'services'],
+    ['impact/', 'news/', 'event-recaps'],
+  ]) {
+    await page.goto(`${siteRoot}${previous}`);
+    await expect(page).toHaveURL(`${siteRoot}${current}#${fragment}`);
+    await expect(page.locator(`#${fragment}:target`)).toBeVisible();
   }
   await context.close();
 });

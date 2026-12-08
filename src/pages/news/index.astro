@@ -10,65 +10,80 @@ const posts = (await getCollection("news"))
   .filter((post) => !post.data.draft)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
-const isLogo = (image: string) => image.endsWith("/sjslogo.png");
+const groups = [
+  { id: "event-recaps", title: "Event recaps", posts: posts.filter(({ data }) => data.category === "field recap") },
+  { id: "updates", title: "SJS updates", posts: posts.filter(({ data }) => data.category !== "field recap") }
+];
 ---
 
-<BaseLayout title="News" description="News, field notes, event recaps, and educational updates from Safe Journey Sanctum.">
+<BaseLayout title="News" description="Event recaps and updates from Safe Journey Sanctum.">
   <PageHero
     title="News and field notes"
     text="Read event recaps and updates on training and volunteering across the Midwest."
     compact
-  />
+  >
+    <a class="upcoming-link" slot="actions" href={withBase("/events/")}>Check upcoming event dates</a>
+  </PageHero>
 
-  <section class="section">
-    <div class="site-container card-grid news-grid">
+  <div class="section-tight reading-surface">
+    <div class="site-container">
       {
-        posts.map((post) => (
-          <article class="surface post-card">
-            <FieldPhoto src={post.data.image} alt={post.data.imageAlt} class={isLogo(post.data.image) ? "logo-art" : undefined} sizes="(max-width: 760px) calc(100vw - 2.25rem), (max-width: 767px) calc((100vw - 3rem - 24px) / 2), (max-width: 960px) calc((100vw - 4rem - 24px) / 2), 436px" />
-            <div class="post-card-body">
-              <p class="post-meta">
-                {post.data.category} / {formatDate(post.data.date, {
-                  month: "short",
-                  day: "numeric",
-                  year: "numeric"
-                })}
-              </p>
-              <h2>{post.data.title}</h2>
-              <p>{post.data.description}</p>
-              <a class="button button-ghost card-action" href={withBase(`/news/${post.id}/`)} aria-label={`Read article: ${post.data.title}`}>Read article</a>
+        groups.map((group) => (
+          <section class="news-group" id={group.id} aria-labelledby={group.id + "-title"}>
+            <h2 id={group.id + "-title"}>{group.title}</h2>
+            <div class="news-list">
+              {group.posts.map((post) => (
+                <article class="news-entry">
+                  <div>
+                    <p class="post-meta">
+                      {post.data.category} <span aria-hidden="true">·</span>{" "}
+                      <time datetime={post.data.date.toISOString().slice(0, 10)}>
+                        {formatDate(post.data.date, { month: "short", day: "numeric", year: "numeric" })}
+                      </time>
+                    </p>
+                    <h3><a class="title-link" href={withBase("/news/" + post.id + "/")}>{post.data.title}</a></h3>
+                    <p>{post.data.description}</p>
+                  </div>
+                  {!post.data.image.endsWith("/sjslogo.png") && (
+                    <FieldPhoto src={post.data.image} alt="" class="news-image" sizes="(max-width: 610px) 20vw, 122px" />
+                  )}
+                </article>
+              ))}
             </div>
-          </article>
+          </section>
         ))
       }
     </div>
-  </section>
+  </div>
 </BaseLayout>
 
 <style>
-  .post-meta {
-    color: var(--moss);
-    font-size: 1rem;
-    font-weight: 750;
+  .upcoming-link { color: var(--link-strong); text-decoration: underline; }
+  .news-group { max-width: 52rem; }
+  .news-group + .news-group { margin-block-start: 2.5rem; }
+  .news-list { margin-block-start: .9rem; }
+
+  .news-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 1rem;
+    padding-block: 1.25rem;
+    border-block-start: 1px solid var(--line);
   }
 
-  .post-card h2 {
-    font-size: 1.22rem;
-    margin: 0;
-  }
+  .news-entry h3 { margin: 0; }
+  .news-entry p { color: var(--muted); }
+  .news-entry .post-meta { color: var(--moss); font-weight: 700; }
+  .post-meta::first-letter { text-transform: uppercase; }
+  .news-entry:has(:global(.news-image)) { grid-template-columns: minmax(0, 1fr) min(20%, 7.625rem); }
 
-  .post-card p:not(.post-meta) {
-    color: var(--muted);
-  }
-
-  .news-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 56rem;
-  }
-
-  @media (max-width: 760px) {
-    .news-grid {
-      grid-template-columns: 1fr;
-    }
+  .news-entry :global(.news-image) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: .5rem;
   }
 </style>

@@ -7,7 +7,7 @@ export const site = {
   description:
     "Peer support and harm reduction for nonordinary states at Midwest events.",
   nonprofit:
-    "Safe Journey Sanctum is a DBA of the Heartland Transpersonal Alliance, Inc., a registered 501(c)(3) nonprofit in the state of Missouri.",
+    "Safe Journey Sanctum is a name used by Heartland Transpersonal Alliance, Inc., a Missouri nonprofit with federal 501(c)(3) status.",
   parentOrg: {
     name: "Heartland Transpersonal Alliance, Inc.",
     url: "https://heartlandta.org"
@@ -16,7 +16,8 @@ export const site = {
     volunteer: "https://forms.gle/iZt6DJF9YRQfXHHx5",
     contact: "mailto:info@safejourneysanctum.org?subject=SJS%20general%20inquiry",
     partnership: "mailto:info@safejourneysanctum.org?subject=SJS%20event%20partnership%20inquiry",
-    donation: "https://heartlandta.org",
+    donationInquiry: "mailto:info@safejourneysanctum.org?subject=SJS%20donation%20inquiry",
+    sponsorship: "mailto:info@safejourneysanctum.org?subject=SJS%20sponsorship%20inquiry",
     wishlist: "mailto:info@safejourneysanctum.org?subject=SJS%20in-kind%20support"
   },
   social: [
@@ -27,24 +28,24 @@ export const site = {
   ]
 };
 
+export const supportNavItem = { label: "Get support", href: "/faq/#getting-support" };
+
 export const navItems = [
-  { label: "About", href: "/about/" },
-  { label: "For organizers", href: "/organizers/" },
   { label: "Resources", href: "/resources/" },
-  { label: "News", href: "/news/" },
-  { label: "Contact", href: "/contact/" }
+  { label: "For organizers", href: "/organizers/" }
 ];
 
 export const commitmentPath = "/our-commitment-to-you/";
 
 export const secondaryNavItems = [
-  { label: "Our commitment to you", href: commitmentPath },
-  { label: "Why SJS", href: "/why-sjs/" },
-  { label: "Our Model", href: "/model/" },
+  { label: "About", href: "/about/" },
   { label: "FAQ", href: "/faq/" },
+  { label: "News", href: "/news/" },
+  { label: "Contact", href: "/contact/" },
+  { label: "Our commitment to you", href: commitmentPath },
+  { label: "Our Model", href: "/model/" },
   { label: "Training", href: "/training/" },
   { label: "Events", href: "/events/" },
-  { label: "Impact", href: "/impact/" },
   { label: "Donate", href: "/donate/" }
 ];
 
@@ -54,9 +55,10 @@ export const primaryCtas = [
 ];
 
 export const volunteerTraining = "You’ll complete a two-hour training course developed by Dr. Christine Ziemer.";
-export const volunteerBackgroundCheck = "Starting in 2027, everyone joining the SJS volunteer team needs a background check. We pay for the check. If you work in social work and have recently passed a background check, you can use that check to meet the requirement.";
+export const volunteerBackgroundCheck = "Starting in 2027, everyone joining the SJS volunteer team needs a background check. We pay for the check. If you work in social work and have recently passed a background check, ask us how to use it to meet the requirement.";
 export const noTouchPolicy = "We prioritize no touch whenever possible.";
 export const sjsInsurance = "SJS is insured.";
+export const emergencyGuidance = "In a medical emergency, call 911 or get help from on-site medical staff immediately. For an immediate safety threat, call 911 or alert on-site security.";
 
 export const carePrinciples = [
   {
@@ -81,43 +83,10 @@ export const carePrinciples = [
   }
 ];
 
-export const supportOptions = [
-  {
-    icon: "gift",
-    title: "One-time gifts",
-    text: "Help buy blankets, print harm reduction cards, or feed volunteers during a shift.",
-    href: site.forms.donation,
-    label: "Visit the HTA website"
-  },
-  {
-    icon: "heart",
-    title: "Monthly support",
-    text: "Help us store equipment, replace supplies and train volunteers between festivals.",
-    href: site.forms.donation,
-    label: "Visit the HTA website"
-  },
-  {
-    icon: "package",
-    title: "In-kind supplies",
-    text: "Blankets, cushions, water, art materials, lighting, signage, and operations gear keep the space practical and welcoming.",
-    href: site.forms.wishlist,
-    label: "Ask about the wishlist"
-  },
-  {
-    icon: "map",
-    title: "Sponsor or host",
-    text: "Email us if you’d like to sponsor supplies or host a sanctuary at your event.",
-    href: site.forms.partnership,
-    label: "Email event details"
-  }
-];
-
 export const eventServices = [
-  "Calm sanctuary space for nonordinary or overwhelming states",
-  "Trained volunteers to staff the sanctuary and offer peer support",
-  "Harm-reduction education and practical supplies when stocked",
-  "Fentanyl reagent testing as an additional service, coordinated with event approval and local requirements",
-  "Grounding materials, hydration reminders, and overdose awareness",
+  "A quieter sanctuary with trained volunteers who listen and offer peer support",
+  "Harm-reduction education and free supplies when available",
+  "Fentanyl reagent testing when event approval, local requirements, staffing, and supplies allow",
   "A plan for reaching medical, security, and production teams",
   "A debrief after the event to talk through what worked and what needs to change"
 ];
@@ -136,40 +105,7 @@ export const trainingTopics = [
   "Trauma-informed peer support",
   "Consent-first communication",
   "Grounding and de-escalation skills",
-  "Medical red flags and warm handoffs",
+  "Signs that a guest may need medical care and how to connect them with responders",
   "Overdose awareness and event protocol",
   "Volunteer boundaries, privacy, and documentation"
-];
-
-export const resources = [
-  {
-    icon: "clipboard",
-    title: "Before the event",
-    text: "Plan transport, hydration, food, buddy check-ins, rest, and where to find first aid or harm-reduction services before the event begins.",
-    href: "/resources/#preparation-details"
-  },
-  {
-    icon: "heart",
-    title: "During a difficult experience",
-    text: "Reduce stimulation, speak calmly, ask permission, stay present, and involve medical support when symptoms suggest physical danger.",
-    href: "/resources/#difficult-experiences"
-  },
-  {
-    icon: "shield",
-    title: "Consent and privacy",
-    text: "Ask before offering support, moving belongings, changing the environment, inviting others in, or sharing details after support.",
-    href: "/resources/#consent"
-  },
-  {
-    icon: "cross",
-    title: "Crisis and overdose support",
-    text: "Know when to call emergency services. Carry Narcan when possible and learn the signs of opioid overdose.",
-    href: "/resources/#support-lines"
-  },
-  {
-    icon: "book",
-    title: "Integration afterward",
-    text: "Sleep, food, journaling, trusted conversation, and professional support can help people make sense of intense experiences over time.",
-    href: "/resources/#integration"
-  }
 ];

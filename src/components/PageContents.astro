@@ -1,13 +1,14 @@
 ---
 interface Props {
+  id?: string;
   items: Array<{ label: string; href: string }>;
 }
 
-const { items } = Astro.props;
+const { id, items } = Astro.props;
 ---
 
-<nav class="site-container page-contents" aria-label="On this page">
-  <p class="eyebrow">On this page</p>
+<nav id={id} class="site-container page-contents" aria-label="On this page">
+  <p>On this page</p>
   <ul role="list">
     {items.map((item) => (
       <li><a href={item.href}>{item.label}</a></li>
@@ -17,45 +18,72 @@ const { items } = Astro.props;
 
 <style>
   .page-contents {
-    background: var(--surface-strong);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    margin: 0 auto 36px;
-    box-sizing: border-box;
-    padding: 16px 18px;
+    align-items: baseline;
+    border-block: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin-block: clamp(0.75rem, 2vw, 1.5rem);
+    padding-block: 0.5rem;
   }
 
-  .page-contents .eyebrow {
-    margin-bottom: 10px;
+  .page-contents p {
+    color: var(--muted);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    margin: 0;
   }
 
   .page-contents ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 0 0.75rem;
     list-style: none;
     margin: 0;
+    min-inline-size: 0;
     padding: 0;
+  }
+
+  .page-contents li {
+    min-inline-size: 0;
+    max-inline-size: 100%;
   }
 
   .page-contents a {
     align-items: center;
     display: inline-flex;
     min-height: 44px;
-    padding: 8px 14px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--button-ghost-bg);
+    padding-block: 0.25rem;
     color: var(--link-strong);
-    font-size: 1rem;
+    font-size: 0.9375rem;
     font-weight: 700;
     line-height: 1.4;
-    text-decoration: none;
+    max-inline-size: 100%;
+    text-decoration-line: underline;
   }
 
   .page-contents a:hover {
-    background: var(--button-ghost-bg-hover);
-    border-color: var(--control-border-hover);
-    text-decoration: underline;
+    color: var(--ink);
+  }
+
+  @media (max-width: 760px) {
+    .page-contents {
+      container-type: inline-size;
+      display: block;
+    }
+
+    .page-contents ul {
+      display: grid;
+    }
+
+    .page-contents a {
+      width: 100%;
+    }
+
+    @container (min-width: 16.75rem) {
+      .page-contents ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
   }
 </style>

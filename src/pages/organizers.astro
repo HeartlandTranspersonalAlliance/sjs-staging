@@ -1,8 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
+import PageContents from "../components/PageContents.astro";
 import Icon from "../components/Icon.astro";
-import { eventServices, site, sjsInsurance } from "../data/site";
+import Button from "../components/ui/Button.astro";
+import { commitmentPath, eventServices, featuredEvent, site, sjsInsurance } from "../data/site";
 import { withBase } from "../utils/paths";
 
 const setupNeeds = [
@@ -14,17 +16,16 @@ const setupNeeds = [
 ];
 
 const planningInputs = [
-  "Event date, venue, expected attendance, age policy, and event type",
-  "Existing medical, security, ranger, production, and venue contacts",
-  "Sanctuary hours and location, nearby water and bathrooms, and emergency access",
-  "Known heat, weather, crowd, substance, accessibility, or venue-specific risks",
-  "Whether fentanyl reagent testing is requested, plus the event approval and local requirements that apply",
-  "How teams should communicate about sensitive handoffs: radio, phone or in person"
+  "Event date, location, expected attendance, and the support you’d like us to provide",
+  "Event type, age policy, operating hours, and the proposed sanctuary location",
+  "Medical, security, ranger, production, and venue contacts",
+  "Water, bathrooms, emergency access, and any known risks or accessibility needs",
+  "Any event approvals or local requirements for optional fentanyl testing",
+  "How teams should reach each other when a guest needs more help"
 ];
 
 const boundaries = [
-  "We offer peer support, grounding and harm-reduction education. We share supplies when stocked and connect guests with other event teams when needed.",
-  "Fentanyl reagent testing is an additional service. We plan it with organizers based on event approval, local requirements, staffing and supplies.",
+  "We agree in advance on who responds to which calls and how to reach each team.",
   "We do not diagnose or treat medical conditions, provide psychotherapy, or act as security or law enforcement.",
   "If a guest may need medical care, contact event medical staff or emergency services first."
 ];
@@ -35,29 +36,33 @@ const boundaries = [
   <PageHero
     title="Peer support for your event"
     text="We run a quiet sanctuary and provide peer support and harm-reduction education. We plan our work with your medical, security, ranger, venue and operations teams."
-    art="organizers"
+    image="/assets/events/field/finished-sanctuary-night.jpg"
+    imageAlt="The lit Safe Journey Sanctum tent with its welcome table and cushions at night"
+    imageCaption="The sanctuary set up for a night at a festival"
+  >
+    <div slot="actions">
+      <Button variant="primary" href={site.forms.partnership}>Email about your event</Button>
+    </div>
+  </PageHero>
+
+  <PageContents
+    items={[
+      { label: "Services", href: "#services" },
+      { label: "Site requirements", href: "#site-requirements" },
+      { label: "Event details to share", href: "#event-details" }
+    ]}
   />
 
-  <section class="section">
-    <div class="site-container organizer-intro">
-      <div class="prose">
-        <h2>Plan with us before doors open</h2>
-        <p>
-          We’ll agree with your team on who responds to which calls, the best way to reach each other, and when to bring in another team. {sjsInsurance}
-        </p>
-      </div>
-      <a class="button button-primary" href={site.forms.partnership}>Email about your event</a>
-    </div>
-  </section>
-
-  <section class="section-tight organizer-band">
+  <section class="section-tight organizer-band" id="services">
     <div class="site-container two-grid">
       <div class="surface service-card">
         <span class="card-icon" aria-hidden="true"><Icon name="home" /></span>
         <h2>What we provide</h2>
+        <p>{sjsInsurance}</p>
         <ul class="content-list">
           {eventServices.map((service) => <li>{service}</li>)}
         </ul>
+        <p class="prose"><a href={withBase(featuredEvent.href)}>Read about our work at Cosmic Kinection</a></p>
       </div>
       <div class="surface service-card">
         <span class="card-icon" aria-hidden="true"><Icon name="shield" /></span>
@@ -69,49 +74,39 @@ const boundaries = [
     </div>
   </section>
 
-  <section class="section">
-    <div class="site-container two-grid">
-      <div class="surface service-card">
-        <span class="card-icon" aria-hidden="true"><Icon name="clipboard" /></span>
+  <section class="section-tight" id="site-requirements">
+    <div class="site-container">
+      <div class="prose">
         <h2>What the sanctuary needs</h2>
+        <p>We plan staffing and hours around event size, operating hours, risks, available space, and existing medical and security coverage.</p>
         <ul class="content-list">
           {setupNeeds.map((need) => <li>{need}</li>)}
-        </ul>
-      </div>
-      <div class="surface service-card">
-        <span class="card-icon" aria-hidden="true"><Icon name="map" /></span>
-        <h2>What to share with us</h2>
-        <ul class="content-list">
-          {planningInputs.map((input) => <li>{input}</li>)}
         </ul>
       </div>
     </div>
   </section>
 
-  <section class="section-tight battle-card">
-    <div class="site-container split-grid">
-      <div>
-        <h2>Planning sanctuary coverage</h2>
-      </div>
+  <section class="section-tight organizer-band" id="event-details">
+    <div class="site-container">
       <div class="prose">
-        <p>
-          See which services we can offer and what depends on event approval, supplies or local requirements.
-        </p>
-        <a class="button button-ghost" href={withBase("/why-sjs/")}>Why bring in SJS?</a>
+        <h2>What to share with us</h2>
+        <p>Send us your event details so we can plan what support is available.</p>
+        <ul class="content-list">
+          {planningInputs.map((input) => <li>{input}</li>)}
+        </ul>
+        <Button variant="primary" href={site.forms.partnership}>Email about your event</Button>
       </div>
     </div>
   </section>
 
   <section class="section-tight band">
-    <div class="site-container split-grid">
-      <div>
-        <h2>Working with professional responders</h2>
-      </div>
+    <div class="site-container">
       <div class="prose">
+        <h2>Working with professional responders</h2>
         <p>
-          We plan staffing and hours around event size, operating hours, risks, available space and existing medical and security coverage. Volunteers work alongside professional responders and do not replace them. We call for help when someone is injured, breathing abnormally, showing signs of overdose or heat illness, severely agitated, violent, or at risk of suicide. We also call when we’re unsure about medical risk.
+          Volunteers work alongside professional responders. We call for help when someone is injured, breathing abnormally, showing signs of overdose or heat illness, severely agitated, violent, or at risk of suicide. We also call when we’re unsure about medical risk.
         </p>
-        <a class="button button-primary" href={site.forms.partnership}>Email about your event</a>
+        <p><a href={withBase(`${commitmentPath}#organizers`)}>Read our commitments to event organizers</a></p>
       </div>
     </div>
   </section>
@@ -123,36 +118,9 @@ const boundaries = [
     margin: 0 0 12px;
   }
 
-  .organizer-intro {
-    align-items: center;
-    display: grid;
-    gap: 24px;
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .organizer-intro .button {
-    justify-self: end;
-  }
-
   .organizer-band {
     background: var(--linen);
     border-bottom: 1px solid var(--line);
     border-top: 1px solid var(--line);
-  }
-
-  .battle-card {
-    background: var(--linen);
-    border-bottom: 1px solid var(--line);
-    border-top: 1px solid var(--line);
-  }
-
-  @media (max-width: 760px) {
-    .organizer-intro {
-      grid-template-columns: 1fr;
-    }
-
-    .organizer-intro .button {
-      justify-self: start;
-    }
   }
 </style>

@@ -3,8 +3,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import Icon from "../components/Icon.astro";
 import Button from "../components/ui/Button.astro";
-import Card from "../components/ui/Card.astro";
-import { noTouchPolicy, site, trainingTopics, volunteerBackgroundCheck, volunteerTraining } from "../data/site";
+import { commitmentPath, noTouchPolicy, site, trainingTopics, volunteerBackgroundCheck, volunteerTraining } from "../data/site";
+import { withBase } from "../utils/paths";
 
 const roles = [
   { icon: "heart", title: "Peer support volunteers" },
@@ -46,14 +46,35 @@ const trainingFlow = [
   <PageHero
     title="Volunteer with Safe Journey Sanctum"
     text="You don’t need to be a therapist or medical professional. We’re looking for people who listen, respect boundaries, follow the team’s procedures and ask for backup early."
-    art="training"
+    image="/assets/events/field/welcome-booth-volunteers.jpg"
+    imageAlt="Volunteers at the Safe Journey Sanctum welcome booth"
+    imageCaption="Safe Journey Sanctum’s festival outreach team"
   >
     <div slot="actions">
       <Button variant="primary" href="#before-you-apply">See requirements and apply</Button>
     </div>
   </PageHero>
 
-  <section class="section">
+  <section class="section-tight application-section" aria-labelledby="before-you-apply">
+    <div class="site-container">
+      <div class="prose">
+        <h2 id="before-you-apply">Before you apply</h2>
+        <ul class="content-list">
+          <li>You must be 21 or older.</li>
+          <li>A typical shift lasts six to eight hours.</li>
+          <li>{volunteerTraining}</li>
+          <li>{volunteerBackgroundCheck}</li>
+        </ul>
+        <p>
+          Select Safe Journey Sanctum in the Heartland Transpersonal Alliance application. Tell us what you’d like to do
+          and share any relevant experience. HTA reviews your application and follows up.
+        </p>
+        <Button variant="primary" href={site.forms.volunteer}>Open volunteer application</Button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
     <div class="site-container two-grid">
       <div class="prose">
         <h2>What volunteers do</h2>
@@ -63,33 +84,26 @@ const trainingFlow = [
         <p>
           Listen without giving advice, and bring in medical or security staff when a guest needs more help. Between events, you can help with outreach, fundraising, training or documentation.
         </p>
-        <h3 id="before-you-apply">Before you apply</h3>
-        <ul class="content-list">
-          <li>You must be 21 or older.</li>
-          <li>A typical shift lasts six to eight hours.</li>
-          <li>{volunteerTraining}</li>
-          <li>{volunteerBackgroundCheck}</li>
-        </ul>
-        <Button variant="primary" href={site.forms.volunteer}>Open volunteer application</Button>
+        <p><a href={withBase(`${commitmentPath}#volunteers`)}>Read our commitments to volunteers</a>.</p>
       </div>
-      <Card icon="users" class="service-card">
+      <div class="volunteer-roles">
         <h2>Volunteer roles</h2>
-        <ul class="roles-list">
+        <ul class="roles-list" role="list">
           {roles.map((role) => (
-            <li>
-              <span aria-hidden="true"><Icon name={role.icon} /></span>
-              {role.title}
+            <li class="surface">
+              <span class="role-icon" aria-hidden="true"><Icon name={role.icon} /></span>
+              <span>{role.title}</span>
             </li>
           ))}
         </ul>
-      </Card>
+      </div>
     </div>
   </section>
 
-  <section class="section-tight training-strip">
+  <section class="section-tight training-strip" aria-labelledby="volunteer-training">
     <div class="site-container">
       <div class="section-heading">
-        <h2>How we prepare volunteers</h2>
+        <h2 id="volunteer-training">How we prepare volunteers</h2>
       </div>
       <div class="card-grid training-flow-grid">
         {
@@ -109,29 +123,24 @@ const trainingFlow = [
     </div>
   </section>
 
-  <section class="section">
-    <div class="site-container split-grid">
-      <div>
-        <h2>What we expect on a shift</h2>
+  <section class="section-tight" aria-labelledby="shift-expectations">
+    <div class="site-container">
+      <div class="prose">
+        <h2 id="shift-expectations">What we expect on a shift</h2>
+        <ul class="content-list">
+          {expectations.map((item) => <li>{item}</li>)}
+        </ul>
       </div>
-      <ul class="content-list">
-        {expectations.map((item) => <li>{item}</li>)}
-      </ul>
     </div>
   </section>
 
-  <section class="section-tight volunteer-cta">
-    <div class="site-container split-grid">
-      <div>
-        <h2>How to apply</h2>
-      </div>
+  <section class="section-tight volunteer-cta" aria-labelledby="ready-to-volunteer">
+    <div class="site-container">
       <div class="prose">
-        <p>
-          In the Heartland Transpersonal Alliance application, select Safe Journey Sanctum. Tell us what you’d like to do and about any relevant experience. HTA’s application review committee follows up on applications.
-        </p>
+        <h2 id="ready-to-volunteer">Ready to volunteer?</h2>
         <div class="button-row">
-          <Button variant="primary" href={site.forms.volunteer}>Open volunteer application</Button>
-          <Button variant="ghost" href="/faq/">Read the FAQ</Button>
+          <Button variant="primary" href="#before-you-apply">Back to application</Button>
+          <Button variant="ghost" href="/faq/#volunteering-and-training">Volunteer FAQ</Button>
         </div>
       </div>
     </div>
@@ -139,6 +148,11 @@ const trainingFlow = [
 </BaseLayout>
 
 <style>
+  .application-section {
+    background: var(--linen);
+    border-bottom: 1px solid var(--line);
+  }
+
   .training-strip {
     background: var(--linen);
     border-top: 1px solid var(--line);
@@ -196,11 +210,20 @@ const trainingFlow = [
     width: 8px;
   }
 
+  .volunteer-roles { container-type: inline-size; }
+
   .roles-list {
     display: grid;
-    gap: 12px;
+    gap: 0.5rem;
+    grid-template-columns: minmax(0, 1fr);
     list-style: none;
-    padding-left: 0;
+    margin: 0;
+    margin-block-start: 1rem;
+    padding: 0;
+  }
+
+  @container (min-width: 21.5rem) {
+    .roles-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
   .roles-list li + li {
@@ -208,12 +231,18 @@ const trainingFlow = [
   }
 
   .roles-list li {
-    align-items: flex-start;
+    align-items: center;
     display: flex;
-    gap: 10px;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    gap: 0.5rem;
+    line-height: 1.3;
+    padding: 0.625rem;
   }
 
-  .roles-list span {
+  .roles-list li span { min-inline-size: 0; }
+
+  .role-icon {
     align-items: center;
     background: var(--icon-bg);
     border: 1px solid var(--icon-border);
@@ -226,15 +255,9 @@ const trainingFlow = [
     width: 32px;
   }
 
-  .roles-list span :global(svg) {
+  .role-icon :global(svg) {
     height: 17px;
     width: 17px;
-  }
-
-  @media (min-width: 640px) {
-    .roles-list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
   }
 
   .volunteer-cta {

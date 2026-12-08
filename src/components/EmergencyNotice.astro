@@ -1,19 +1,17 @@
 ---
+import { emergencyGuidance } from "../data/site";
 import { withBase } from "../utils/paths";
 ---
 
 <section class="emergency-notice" aria-labelledby="emergency-notice-title">
   <div class="site-container emergency-notice-inner">
-    <div>
-      <p class="eyebrow">Need help right now?</p>
-      <h2 id="emergency-notice-title">Emergency care comes first.</h2>
-      <p>
-        If someone is unconscious, struggling to breathe, overheating, injured, overdosing, or in immediate danger, call 911 or contact on-site medical/security personnel first. SJS peer support is not emergency medical care.
-      </p>
+    <div class="emergency-copy">
+      <h2 id="emergency-notice-title">Emergency care comes first</h2>
+      <p>{emergencyGuidance}</p>
     </div>
     <div class="emergency-actions">
       <a class="button button-primary" href="tel:911">Call 911</a>
-      <a class="button button-ghost" href={withBase("/resources/#support-lines")}>Safety guidance</a>
+      <a class="button button-ghost" href={withBase("/resources/#support-lines")}>Crisis and overdose support</a>
     </div>
   </div>
 </section>
@@ -23,42 +21,44 @@ import { withBase } from "../utils/paths";
     background: var(--linen);
     border-bottom: 1px solid var(--line);
     border-top: 1px solid var(--line);
-    padding: 28px 0;
+    padding: clamp(18px, 3vw, 28px) 0;
   }
 
   .emergency-notice-inner {
     align-items: center;
     display: flex;
-    gap: 28px;
+    flex-wrap: wrap;
+    gap: 0.875rem 1.5rem;
     justify-content: space-between;
+  }
+
+  .emergency-copy {
+    flex: 1 1 30rem;
+    min-width: 0;
   }
 
   .emergency-notice h2 {
     font-size: clamp(1.45rem, 3vw, 2rem);
-    margin: 4px 0 8px;
+    margin: 0 0 0.5rem;
   }
 
   .emergency-notice p:last-child {
     color: var(--muted);
-    max-width: 58rem;
+    max-width: 64ch;
   }
 
   .emergency-actions {
     display: flex;
-    flex: 0 0 auto;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 0.5rem;
+    max-width: 100%;
   }
 
-  @media (max-width: 760px) {
-    .emergency-notice-inner {
-      align-items: flex-start;
-      flex-direction: column;
-    }
-
-    .emergency-actions,
-    .emergency-actions .button {
-      width: 100%;
-    }
+  .emergency-actions .button {
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    padding-inline: 0.75rem;
+    white-space: normal;
   }
 </style>
