@@ -6,6 +6,9 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../dist/', import.meta.url));
 const base = process.env.SITE_BASE || '/';
 const origin = process.env.SITE_ORIGIN || (base === '/' ? 'https://safejourneysanctum.org' : 'https://heartlandtranspersonalalliance.github.io');
+const staging = new URL(origin).hostname === 'heartlandtranspersonalalliance.github.io';
+const notFoundPath = '/404.html';
+const guestPolicy = 'We prioritize no touch whenever possible.';
 const errors = [];
 const pages = new Map();
 function walk(dir) {
@@ -43,13 +46,22 @@ for (const [path, html] of pages) {
   if ((html.match(/<h1\b/g) || []).length !== 1) errors.push(`${path}: expected one h1`);
   if (!html.includes('name="description"')) errors.push(`${path}: missing description`);
   const robots = html.match(/<meta\b[^>]*name="robots"[^>]*>/)?.[0];
-  const staging = new URL(origin).hostname === 'heartlandtranspersonalalliance.github.io';
-  if (staging && (!robots || !attrs(robots).content?.includes('noindex'))) errors.push(`${path}: staging must be noindex`);
-  if (!staging && robots && attrs(robots).content?.includes('noindex')) errors.push(`${path}: production must not inherit staging noindex`);
+  const noindex = robots && attrs(robots).content?.includes('noindex');
+  if ((staging || path === notFoundPath) && !noindex) errors.push(`${path}: expected noindex`);
+  if (!staging && path !== notFoundPath && noindex) errors.push(`${path}: production content must be indexable`);
   if (/fonts\.(googleapis|gstatic)\.com|g38MyF11DWDqsCLU7/.test(html)) errors.push(`${path}: obsolete remote font or volunteer URL`);
   if ((html.match(/as="font"/g) || []).length !== 2) errors.push(`${path}: expected two self-hosted font preloads`);
   const canonicalTag = html.match(/<link\b[^>]*rel="canonical"[^>]*>/)?.[0];
-  if (!canonicalTag || attrs(canonicalTag).href !== origin + base.replace(/\/$/, '') + path) errors.push(`${path}: wrong canonical URL`);
+  if (path === notFoundPath) {
+    if (canonicalTag) errors.push(`${path}: error page must not declare a canonical URL`);
+  } else if (!canonicalTag || attrs(canonicalTag).href !== origin + base.replace(/\/$/, '') + path) {
+    errors.push(`${path}: wrong canonical URL`);
+  }
+  const copy = html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '').replace(/<[^>]+>/g, ' ');
+  if (/\b(?:touch(?:es|ed|ing)?|handshake(?:s)?)\b/i.test(copy.replaceAll(guestPolicy, ''))) {
+    errors.push(`${path}: guest touch copy must use the approved wording`);
+  }
+  if (html.includes('inside-sanctuary-handshake-night')) errors.push(`${path}: obsolete volunteer hero image`);
   if (/assets\/placeholders|four days and nights|By request \/ dates to be announced|temporary donation destination|Not typically offered/.test(html)) errors.push(`${path}: stale copy/assets`);
   for (const match of html.matchAll(/<(?:a|img|script|link)\b[^>]*>/g)) {
     const a = attrs(match[0]);
@@ -63,6 +75,11 @@ for (const [path, html] of pages) {
   }
 }
 const home = pages.get('/');
+assert(pages.has(notFoundPath), 'Publish the custom GitHub Pages error document');
+for (const path of ['/faq/', '/volunteer/']) {
+  assert(pages.get(path).includes(guestPolicy), `${path}: publish the approved guest policy`);
+}
+assert(!readdirSync(root, { recursive: true }).some(name => name.includes('inside-sanctuary-handshake-night')), 'Remove the obsolete greeting image from the published files');
 const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
 const robots = readFileSync(join(root, 'robots.txt'), 'utf8');
 const sitemapPaths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => {
@@ -71,9 +88,9 @@ const sitemapPaths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => 
   if (base !== '/') assert(url.pathname.startsWith(base), 'Sitemap keeps the staging base');
   return '/' + url.pathname.slice(base.length);
 });
-const publicPaths = [...pages].filter(([, html]) => !html.includes('http-equiv="refresh"')).map(([path]) => path);
-assert.deepEqual(sitemapPaths.sort(), publicPaths.sort(), 'Sitemap contains every public page once and excludes legacy redirects');
-if (new URL(origin).hostname === 'heartlandtranspersonalalliance.github.io') {
+const publicPaths = [...pages].filter(([path, html]) => path !== notFoundPath && !html.includes('http-equiv="refresh"')).map(([path]) => path);
+assert.deepEqual(sitemapPaths.sort(), publicPaths.sort(), 'Sitemap contains indexable content pages once');
+if (staging) {
   assert(!robots.includes('Sitemap:'), 'Do not advertise the staging sitemap');
 } else {
   assert(robots.includes(`Sitemap: ${origin}/sitemap.xml`), 'Production robots advertises the sitemap');
@@ -93,11 +110,11 @@ assert(!home.includes('Recent field work'), 'Homepage field recap is unified wit
 for (const path of ['/volunteer/', '/faq/', '/news/getter/', '/news/cosmic-kinection-2026/']) {
   assert(pages.get(path).includes('https://forms.gle/iZt6DJF9YRQfXHHx5'), `Current general volunteer application: ${path}`);
 }
-assert(pages.get('/donate/').includes('Give monthly through HTA'), 'Monthly giving remains');
+assert(pages.get('/donate/').includes('Monthly support'), 'Monthly giving remains');
 assert(pages.get('/donate/').includes('https://heartlandta.org'), 'HTA donation destination remains');
 assert(pages.get('/events/').includes('Inquiries welcome'), 'Inquiry-only events');
 assert(pages.get('/events/').includes('Available by request'), 'Training by request');
-for (const option of ['Narcan / opioid overdose response', 'CPR', 'Peer support']) assert(pages.get('/training/').includes(option), `Training option: ${option}`);
+for (const option of ['Opioid overdose response (naloxone)', 'CPR', 'Peer support']) assert(pages.get('/training/').includes(option), `Training option: ${option}`);
 assert(pages.get('/why-sjs/').includes('Fentanyl reagent testing'), 'Testing service remains');
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 console.log(`Validated ${pages.size} pages: links, anchors, image dimensions, responsive assets, headings, metadata, and agreed content.`);

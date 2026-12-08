@@ -4,12 +4,12 @@ import PageHero from "../components/PageHero.astro";
 import Icon from "../components/Icon.astro";
 import Button from "../components/ui/Button.astro";
 import Card from "../components/ui/Card.astro";
-import { site, trainingTopics, volunteerBackgroundCheck, volunteerTraining } from "../data/site";
+import { noTouchPolicy, site, trainingTopics, volunteerBackgroundCheck, volunteerTraining } from "../data/site";
 
 const roles = [
   { icon: "heart", title: "Peer support volunteers" },
   { icon: "book", title: "Harm-reduction educators" },
-  { icon: "handshake", title: "Event liaisons" },
+  { icon: "map", title: "Event liaisons" },
   { icon: "package", title: "Logistics coordinators" },
   { icon: "gift", title: "Outreach and fundraising helpers" },
   { icon: "clipboard", title: "Training support volunteers" }
@@ -18,7 +18,7 @@ const roles = [
 const expectations = [
   "Be sober and fit for duty during SJS shifts.",
   "Know who the shift lead is and ask for backup early.",
-  "Ask for consent before offering support and default to no touch.",
+  `Ask for consent before offering support. ${noTouchPolicy}`,
   "Stay within your peer-support role. Bring in the appropriate team promptly for medical or safety concerns.",
   "Protect guests’ privacy. Once a situation is stable, record significant incidents and stick to what happened."
 ];
@@ -32,7 +32,7 @@ const trainingFlow = [
   {
     icon: "message",
     title: "Practice",
-    text: "Practice asking for consent, grounding without touch, de-escalation, documenting incidents and handing off to another team."
+    text: "Practice asking for consent, helping people feel grounded, de-escalating tense situations, and documenting incidents. Learn to connect guests with other teams when needed."
   },
   {
     icon: "map",
@@ -47,7 +47,11 @@ const trainingFlow = [
     title="Volunteer with Safe Journey Sanctum"
     text="You don’t need to be a therapist or medical professional. We’re looking for people who listen, respect boundaries, follow the team’s procedures and ask for backup early."
     art="training"
-  />
+  >
+    <div slot="actions">
+      <Button variant="primary" href="#before-you-apply">See requirements and apply</Button>
+    </div>
+  </PageHero>
 
   <section class="section">
     <div class="site-container two-grid">
@@ -59,7 +63,7 @@ const trainingFlow = [
         <p>
           Listen without giving advice, and bring in medical or security staff when a guest needs more help. Between events, you can help with outreach, fundraising, training or documentation.
         </p>
-        <h3>Before you apply</h3>
+        <h3 id="before-you-apply">Before you apply</h3>
         <ul class="content-list">
           <li>You must be 21 or older.</li>
           <li>A typical shift lasts six to eight hours.</li>

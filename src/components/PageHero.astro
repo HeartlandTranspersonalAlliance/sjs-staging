@@ -1,5 +1,4 @@
 ---
-import Icon from "./Icon.astro";
 import FieldPhoto from "./FieldPhoto.astro";
 
 interface Props {
@@ -8,86 +7,49 @@ interface Props {
   text: string;
   image?: string;
   imageAlt?: string;
-  imagePosition?: string;
   compact?: boolean;
-  art?: "sanctuary" | "training" | "resources" | "support" | "contact" | "events" | "organizers" | "impact" | "news";
+  art?: "sanctuary" | "training" | "resources" | "support" | "events" | "organizers" | "impact";
 }
 
-const { eyebrow, title, text, image, imageAlt = "", imagePosition = "center", art, compact = art === "resources" } = Astro.props;
-type Art = NonNullable<Props["art"]>;
-const imageByArt: Record<Art, string> = {
-  sanctuary: "/assets/events/ck2026/inside-sanctuary-day.jpeg",
-  training: "/assets/events/ck2026/inside-sanctuary-handshake-night.jpeg",
-  resources: "/assets/events/ck2026/outside-fire-sanctuary-night.jpeg",
-  support: "/assets/events/ck2026/outside-sanctuary-welcome-night.jpeg",
-  contact: "/assets/events/ck2026/team_portrait.jpeg",
-  events: "/assets/events/ck2026/wideshot-night-sanctuary.jpeg",
-  organizers: "/assets/events/ck2026/outside-sanctuary-welcome-night.jpeg",
-  impact: "/assets/events/ck2026/inside-sanctuary-night.jpeg",
-  news: "/assets/events/ck2026/inside-sanctuary-night.jpeg"
+const { eyebrow, title, text, image, imageAlt = "", art, compact = art === "resources" } = Astro.props;
+const sanctuary = {
+  src: "/assets/events/ck2026/inside-sanctuary-night.jpeg",
+  alt: "Blankets and cushions beneath string lights inside the sanctuary tent"
 };
-const imageAltByArt: Record<Art, string> = {
-  sanctuary: "Guests resting inside the Safe Journey Sanctum tent during the day",
-  training: "Two people greeting each other inside the Safe Journey Sanctum tent",
-  resources: "A lit Safe Journey Sanctum tent with blankets and a fire outside at night",
-  support: "Safe Journey Sanctum volunteers welcoming guests at an outreach table",
-  contact: "Safe Journey Sanctum volunteers gathered together inside the sanctuary tent",
-  events: "A wide view of the Safe Journey Sanctum tent illuminated at night",
-  organizers: "Safe Journey Sanctum volunteers welcoming guests at an outreach table",
-  impact: "Blankets and a calm resting area inside the Safe Journey Sanctum tent at night",
-  news: "Blankets and a calm resting area inside the Safe Journey Sanctum tent at night"
+const festival = {
+  src: "/assets/events/ck2026/outside-fire-sanctuary-night.jpeg",
+  alt: "Looking out from the sanctuary tent toward festival lights and a bonfire"
 };
-const artImage = art ? imageByArt[art] : undefined;
-const heroImage = image || artImage;
-const resolvedImageAlt = image ? imageAlt : art ? imageAltByArt[art] : "";
-const hasVisual = Boolean(heroImage || art);
-const artIcon = {
-  sanctuary: "home",
-  training: "clipboard",
-  resources: "book",
-  support: "gift",
-  contact: "message",
-  events: "calendar",
-  organizers: "map",
-  impact: "sparkles",
-  news: "message"
-}[art ?? "resources"];
+const artwork = {
+  sanctuary,
+  training: sanctuary,
+  resources: festival,
+  support: sanctuary,
+  events: festival,
+  organizers: festival,
+  impact: sanctuary
+};
+const photo = image ? { src: image, alt: imageAlt } : art ? artwork[art] : undefined;
+const showPhoto = photo && !compact;
 ---
 
-<section class:list={["page-hero", { compact, "portrait-hero": art === "contact" }]}>
+<section class:list={["page-hero", { compact: !showPhoto }]}>
   <div class="site-container page-hero-grid">
     <div class="centered-copy">
       {eyebrow && <p class="eyebrow">{eyebrow}</p>}
       <h1>{title}</h1>
       <p class="lede">{text}</p>
+      {Astro.slots.has("actions") && <div class="page-hero-actions"><slot name="actions" /></div>}
     </div>
-    {
-      hasVisual && !compact && (
-        <div class="page-hero-visual">
-          {
-            heroImage ? (
-              <FieldPhoto src={heroImage} alt={resolvedImageAlt} eager class="page-hero-image" style={`object-position: ${imagePosition};`} sizes="(max-width: 767px) calc(100vw - 3rem), (max-width: 860px) calc(100vw - 4rem), (max-width: 1023px) calc((100vw - 4rem - 44px) * 0.432), (max-width: 1360px) calc((100vw - 5rem - 44px) * 0.432), 534px" />
-            ) : (
-              <div class="page-hero-art" data-art={art} aria-hidden="true">
-                <div class="art-mark">
-                  <Icon name={artIcon} />
-                </div>
-                <div class="art-lines">
-                  <span></span>
-                  <span></span>
-                  <span></span>
-                </div>
-                <div class="art-steps">
-                  <span></span>
-                  <span></span>
-                  <span></span>
-                </div>
-              </div>
-            )
-          }
-        </div>
-      )
-    }
+    {showPhoto && (
+      <FieldPhoto
+        src={photo.src}
+        alt={photo.alt}
+        class="page-hero-image"
+        eager
+        sizes="(max-width: 760px) calc(100vw - 2.25rem), (max-width: 767px) calc(100vw - 3rem), (max-width: 860px) calc(100vw - 4rem), (max-width: 1023px) calc((100vw - 4rem - 44px) * 0.432), (max-width: 1360px) calc((100vw - 5rem - 44px) * 0.432), 534px"
+      />
+    )}
   </div>
 </section>
 
@@ -138,140 +100,17 @@ const artIcon = {
     max-width: 39rem;
   }
 
-  .page-hero-visual {
-    position: relative;
-  }
-
-  :global(.page-hero-image),
-  .page-hero-art {
-    aspect-ratio: 4 / 3;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    width: 100%;
+  .page-hero-actions {
+    margin-top: 1.25rem;
   }
 
   :global(.page-hero-image) {
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--line);
+    border-radius: 12px;
     display: block;
     object-fit: cover;
-  }
-
-  .page-hero-art {
-    --art-accent: var(--violet);
-    --art-line: rgb(255 255 255 / 0.15);
-    align-items: center;
-    background:
-      linear-gradient(90deg, rgb(255 255 255 / 0.018) 1px, transparent 1px),
-      linear-gradient(180deg, rgb(255 255 255 / 0.014) 1px, transparent 1px),
-      linear-gradient(135deg, color-mix(in srgb, var(--art-accent) 24%, transparent), transparent 54%),
-      var(--surface-strong);
-    background-size: 52px 52px, 52px 52px, auto, auto;
-    display: grid;
-    justify-items: center;
-    overflow: hidden;
-    padding: 28px;
-    position: relative;
-  }
-
-  .page-hero-art::before {
-    background: var(--sjs-logo-url) center / contain no-repeat;
-    content: "";
-    height: 20rem;
-    opacity: 0.05;
-    position: absolute;
-    right: -6rem;
-    top: -6rem;
     width: 100%;
-  }
-
-  .page-hero-art[data-art="training"] {
-    --art-accent: var(--amber);
-  }
-
-  .page-hero-art[data-art="resources"] {
-    --art-accent: var(--sage);
-  }
-
-  .page-hero-art[data-art="support"] {
-    --art-accent: var(--rose);
-  }
-
-  .page-hero-art[data-art="contact"] {
-    --art-accent: var(--violet);
-  }
-
-  .page-hero-art[data-art="events"] {
-    --art-accent: var(--amber);
-  }
-
-  .page-hero-art[data-art="organizers"] {
-    --art-accent: var(--sage);
-  }
-
-  .page-hero-art[data-art="impact"] {
-    --art-accent: var(--rose);
-  }
-
-  .page-hero-art[data-art="news"] {
-    --art-accent: var(--violet);
-  }
-
-  .art-mark {
-    align-items: center;
-    background: var(--icon-bg);
-    border: 1px solid var(--icon-border);
-    border-radius: 8px;
-    color: var(--art-accent);
-    display: inline-flex;
-    height: 84px;
-    justify-content: center;
-    position: relative;
-    width: 84px;
-    z-index: 1;
-  }
-
-  .art-mark :global(svg) {
-    height: 42px;
-    width: 42px;
-  }
-
-  .art-lines {
-    display: grid;
-    gap: 12px;
-    margin-top: 28px;
-    position: relative;
-    width: min(78%, 18rem);
-    z-index: 1;
-  }
-
-  .art-lines span {
-    background: var(--art-line);
-    border-radius: 999px;
-    height: 8px;
-  }
-
-  .art-lines span:nth-child(2) {
-    width: 72%;
-  }
-
-  .art-lines span:nth-child(3) {
-    width: 54%;
-  }
-
-  .art-steps {
-    bottom: 28px;
-    display: flex;
-    gap: 10px;
-    position: absolute;
-    right: 28px;
-    z-index: 1;
-  }
-
-  .art-steps span {
-    border: 1px solid var(--art-accent);
-    border-radius: 2px;
-    height: 8px;
-    opacity: 0.75;
-    width: 22px;
   }
 
   @media (min-width: 768px) {
@@ -299,8 +138,8 @@ const artIcon = {
       padding: 34px 0;
     }
   }
+
   .compact .page-hero-grid { grid-template-columns: 1fr; }
   .compact h1 { max-width: 28ch; }
   .compact .lede { max-width: 65ch; }
-  .portrait-hero :global(.page-hero-image) { aspect-ratio: auto; max-height: 480px; object-fit: contain; border: 0; }
 </style>

@@ -5,6 +5,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      release_sha:
+        description: Approved full main commit SHA for production
+        type: string
 permissions:
   contents: read
 jobs:
@@ -12,7 +16,34 @@ jobs:
     name: Validate website
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      deploy: ${{ steps.target.outputs.deploy }}
     steps:
+      - name: Select the release target
+        id: target
+        env:
+          APPROVED_RELEASE_SHA: ${{ inputs.release_sha }}
+        run: |
+          case "$GITHUB_REPOSITORY" in
+            HeartlandTranspersonalAlliance/sjs-staging) deployment=staging ;;
+            HeartlandTranspersonalAlliance/sjs-org) deployment=production ;;
+            *)
+              echo "::error::No release target is configured for $GITHUB_REPOSITORY."
+              exit 1
+              ;;
+          esac
+
+          if [[ "$deployment" == production && "$GITHUB_EVENT_NAME" == workflow_dispatch ]] &&
+             [[ "$GITHUB_REF" != refs/heads/main || "$APPROVED_RELEASE_SHA" != "$GITHUB_SHA" ]]; then
+            echo "::error::Production dispatch requires main and its approved full commit SHA."
+            exit 1
+          fi
+
+          echo "deployment=$deployment" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_REF" == refs/heads/main ]] &&
+             [[ "$GITHUB_EVENT_NAME" == workflow_dispatch || ( "$deployment" == staging && "$GITHUB_EVENT_NAME" == push ) ]]; then
+            echo 'deploy=true' >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
@@ -25,7 +56,7 @@ jobs:
       # Each destination is tested; the intended deployment artifact is built last.
       - run: npm run test:ci
         env:
-          SITE_DEPLOYMENT: ${{ github.event.repository.name == 'sjs-org' && 'production' || 'staging' }}
+          SITE_DEPLOYMENT: ${{ steps.target.outputs.deployment }}
       - name: Browser evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -36,7 +67,7 @@ jobs:
             test-results/
           retention-days: 7
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: steps.target.outputs.deploy == 'true'
         with:
           path: dist
   gate:
@@ -52,7 +83,7 @@ jobs:
   deploy:
     name: Deploy validated website
     needs: [validate, gate]
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.gate.result == 'success'
+    if: needs.validate.outputs.deploy == 'true' && needs.gate.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     concurrency:

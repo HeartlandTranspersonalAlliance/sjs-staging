@@ -7,13 +7,6 @@ import Card from "../components/ui/Card.astro";
 import { resources } from "../data/site";
 import { withBase } from "../utils/paths";
 
-const supportLines = [
-  "In a medical emergency, call 911 or contact on-site medical/security personnel.",
-  "For mental health crisis support in the United States, call or text 988.",
-  "For peer support during or after a psychedelic experience, consider Fireside Project resources where available.",
-  "Learn local Narcan access options and carry naloxone when possible."
-];
-
 const preparationTips = [
   "Know where medical, security, hydration, bathrooms, exits, and quieter spaces are located.",
   "Plan transportation, rest, food, water, medications, and buddy check-ins before the event.",
@@ -120,7 +113,7 @@ const integrationLinks = [
         <h2>Ask permission first</h2>
       </div>
       <p>
-        Ask before touching, moving belongings, changing music or lighting, inviting another person into the interaction, or sharing details afterward. SJS protects privacy where possible, but safety concerns, legal obligations, mandatory reporting, or medical/security needs can limit confidentiality.
+        Ask before offering support, moving belongings, changing music or lighting, inviting someone else to join, or sharing details afterward. SJS protects privacy where possible, but safety concerns, legal obligations, mandatory reporting, or medical or security needs can limit confidentiality.
       </p>
     </div>
   </section>
@@ -130,11 +123,19 @@ const integrationLinks = [
       <div class="prose break-avoid">
         <p class="eyebrow">Crisis and overdose support</p>
         <h2>When to involve medical support</h2>
-        <p>
-          If a situation may need medical care, contact on-site medical or security staff or emergency services first.
-        </p>
         <ul class="content-list">
-          {supportLines.map((line) => <li>{line}</li>)}
+          <li>
+            In a medical emergency, <a href="tel:911">call 911</a> or contact on-site medical or security staff.
+          </li>
+          <li>
+            For mental health crisis support in the United States, call or text 988 or visit the
+            <a href="https://988lifeline.org/">988 Suicide &amp; Crisis Lifeline</a>.
+          </li>
+          <li>
+            For peer support during or after a psychedelic experience, visit the
+            <a href="https://firesideproject.org/support-line">Fireside Project support line</a>.
+          </li>
+          <li>Find out where to get naloxone locally and carry it when possible.</li>
         </ul>
       </div>
       <Card icon="cross" class="service-card break-avoid">
