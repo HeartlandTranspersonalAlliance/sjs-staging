@@ -46,6 +46,11 @@ test('keyboard navigation and volunteer journey', async ({ page }, testInfo) => 
     await expect(menu).toBeFocused();
   }
   await page.goto(base + 'volunteer/');
+  const applicationJump = page.getByRole('link', { name: 'See requirements and apply' });
+  await expect(applicationJump).toBeInViewport();
+  await applicationJump.click();
+  await expect(page).toHaveURL(base + 'volunteer/#before-you-apply');
+  await expect(page.getByRole('heading', { name: 'Before you apply' })).toBeInViewport();
   await expect(page.locator('a[href="https://forms.gle/iZt6DJF9YRQfXHHx5"]').first()).toBeVisible();
   await page.goto(base + 'donate/');
   await expect(page.locator('main a[href*="heartlandta.org"]').first()).toBeVisible();
@@ -86,6 +91,52 @@ test('volunteer entry point works without JavaScript', async ({ browser }) => {
   await page.locator('.home-hero').getByRole('link', { name: 'Volunteer with SJS', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Volunteer with Safe Journey Sanctum');
   await context.close();
+});
+
+test('legacy article URLs resolve without JavaScript', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  for (const slug of ['getter', 'welcome-to-safe-journey-sanctum']) {
+    await page.goto(`http://127.0.0.1:4343${base}${slug}/`);
+    await expect(page).toHaveURL(`http://127.0.0.1:4343${base}news/${slug}/`);
+  }
+  await context.close();
+});
+
+test('missing URLs serve a useful custom 404', async ({ page }) => {
+  const response = await page.goto(base + 'example-missing-page/');
+  expect(response?.status()).toBe(404);
+  const main = page.getByRole('main');
+  await expect(main.getByRole('heading', { name: 'Page not found' })).toBeVisible();
+  for (const [name, path] of [['Home', ''], ['Resources', 'resources/'], ['Contact', 'contact/']]) {
+    await expect(main.getByRole('link', { name, exact: true })).toHaveAttribute('href', base + path);
+  }
+});
+
+test('Atom keeps legacy entry IDs and links to current articles', async ({ page, request }) => {
+  const response = await request.get(base + 'feed.xml');
+  expect(response.ok()).toBeTruthy();
+  const feed = await page.evaluate(xml => {
+    const atom = 'http://www.w3.org/2005/Atom';
+    const document = new DOMParser().parseFromString(xml, 'application/xml');
+    return {
+      isAtom: document.documentElement.localName === 'feed' && document.documentElement.namespaceURI === atom,
+      entries: [...document.getElementsByTagNameNS(atom, 'entry')].map(entry => ({
+        id: entry.getElementsByTagNameNS(atom, 'id')[0]?.textContent,
+        href: [...entry.getElementsByTagNameNS(atom, 'link')]
+          .find(link => [null, 'alternate'].includes(link.getAttribute('rel')))?.getAttribute('href'),
+      })),
+    };
+  }, await response.text());
+  expect(feed.isAtom).toBeTruthy();
+  const origin = base === '/' ? 'https://safejourneysanctum.org' : 'https://heartlandtranspersonalalliance.github.io';
+  for (const slug of ['getter', 'welcome-to-safe-journey-sanctum']) {
+    expect(feed.entries).toContainEqual({ id: `https://safejourneysanctum.org/${slug}`, href: `${origin}${base}news/${slug}/` });
+  }
+  expect(feed.entries.some(entry => entry.href === `${origin}${base}news/cosmic-kinection-2026/`)).toBeTruthy();
+  for (const asset of ['getter-group.jpg', 'dale-patrick.jpg']) {
+    expect((await request.get(base + 'assets/images/blog/' + asset)).ok()).toBeTruthy();
+  }
 });
 
 

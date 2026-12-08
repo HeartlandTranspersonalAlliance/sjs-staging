@@ -2,8 +2,8 @@
 title: "Cosmic Kinection 2026"
 description: "How we kept the sanctuary open around the clock at Cosmic Kinection in Astral Valley."
 date: 2026-06-07
-image: "/assets/events/ck2026/wideshot-night-sanctuary.jpeg"
-imageAlt: "The Safe Journey Sanctum tent lit at night in Astral Valley"
+image: "/assets/events/ck2026/outside-fire-sanctuary-night.jpeg"
+imageAlt: "Looking out from the sanctuary tent toward festival lights and a bonfire"
 category: "field recap"
 ---
 

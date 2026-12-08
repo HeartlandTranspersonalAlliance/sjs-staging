@@ -1,0 +1,18 @@
+---
+import Button from "../components/ui/Button.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Page not found" description="Find your way back to Safe Journey Sanctum." isNotFound>
+  <section class="section">
+    <div class="site-container centered-copy">
+      <h1>Page not found</h1>
+      <p class="lede">The link may be out of date. Check the address and try again.</p>
+      <div class="button-row">
+        <Button href="/">Home</Button>
+        <Button href="/resources/" variant="secondary">Resources</Button>
+        <Button href="/contact/" variant="secondary">Contact</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

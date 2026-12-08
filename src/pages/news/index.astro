@@ -17,7 +17,7 @@ const isLogo = (image: string) => image.endsWith("/sjslogo.png");
   <PageHero
     title="News and field notes"
     text="Read event recaps and updates on training and volunteering across the Midwest."
-    art="news"
+    compact
   />
 
   <section class="section">
@@ -25,7 +25,7 @@ const isLogo = (image: string) => image.endsWith("/sjslogo.png");
       {
         posts.map((post) => (
           <article class="surface post-card">
-            <FieldPhoto src={post.data.image} alt={post.data.imageAlt} class={isLogo(post.data.image) ? "logo-art" : undefined} sizes="(max-width: 760px) calc(100vw - 3rem), (max-width: 960px) calc((100vw - 4rem - 24px) / 2), 436px" />
+            <FieldPhoto src={post.data.image} alt={post.data.imageAlt} class={isLogo(post.data.image) ? "logo-art" : undefined} sizes="(max-width: 760px) calc(100vw - 2.25rem), (max-width: 767px) calc((100vw - 3rem - 24px) / 2), (max-width: 960px) calc((100vw - 4rem - 24px) / 2), 436px" />
             <div class="post-card-body">
               <p class="post-meta">
                 {post.data.category} / {formatDate(post.data.date, {

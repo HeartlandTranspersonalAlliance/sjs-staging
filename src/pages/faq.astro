@@ -3,9 +3,16 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import PageContents from "../components/PageContents.astro";
 import Button from "../components/ui/Button.astro";
-import { site, sjsInsurance, volunteerBackgroundCheck, volunteerTraining } from "../data/site";
+import { noTouchPolicy, site, sjsInsurance, volunteerBackgroundCheck, volunteerTraining } from "../data/site";
+import { withBase } from "../utils/paths";
 
-const faqGroups = [
+interface FaqItem {
+  question: string;
+  answer: string;
+  related?: { href: string; label: string };
+}
+
+const faqGroups: { title: string; faqs: FaqItem[] }[] = [
   {
     title: "Getting Support",
     faqs: [
@@ -70,9 +77,8 @@ const faqGroups = [
     title: "Consent, Privacy, and Boundaries",
     faqs: [
       {
-        question: "Will volunteers touch me?",
-        answer:
-          "We start without touch. If we think touch might help, we’ll ask first and offer options that don’t involve touch. Any touch you agree to must be minimal, nonsexual, visible and easy to stop."
+        question: "How do volunteers respect my boundaries?",
+        answer: `We ask what support you want and check with you before changing your surroundings or inviting someone else to join you. ${noTouchPolicy}`
       },
       {
         question: "Can I say no to support?",
@@ -174,8 +180,8 @@ const faqGroups = [
       },
       {
         question: "What does SJS training emphasize?",
-        answer:
-          "Training emphasizes role and scope, consent and touch boundaries, non-touch grounding, medical red flags, overdose response, warm handoffs, survivor-sensitive response, confidentiality limits, conflict-of-interest awareness, and incident documentation."
+        answer: "Volunteers learn to ask for consent, help people feel grounded, and recognize when to call for medical or other help.",
+        related: { href: "/training/", label: "See what volunteers learn." }
       },
       {
         question: "What is expected of volunteers during a shift?",
@@ -214,7 +220,7 @@ const groupId = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-
         <h2 id="faq-note-title">Peer support and emergency care</h2>
       </div>
       <p>
-        If there is immediate danger or a medical emergency, contact on-site medical/security personnel or call 911 first. SJS can help with grounding and warm handoffs, but emergency care comes first when safety is at risk.
+        If there is immediate danger or a medical emergency, call 911 or contact on-site medical or security staff first. We can offer grounding and help connect you with the team you need.
       </p>
     </div>
   </section>
@@ -230,7 +236,12 @@ const groupId = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-
                 group.faqs.map((item) => (
                   <details>
                     <summary>{item.question}</summary>
-                    <p>{item.answer}</p>
+                    <p>
+                      {item.answer}
+                      {item.related && (
+                        <> <a href={withBase(item.related.href)}>{item.related.label}</a></>
+                      )}
+                    </p>
                   </details>
                 ))
               }
@@ -334,6 +345,11 @@ const groupId = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-
     border-top: 1px solid var(--line);
     color: var(--muted);
     padding: 18px 24px 22px;
+  }
+
+  details p a {
+    color: var(--link-strong);
+    text-decoration-line: underline;
   }
 
   .cta-actions {

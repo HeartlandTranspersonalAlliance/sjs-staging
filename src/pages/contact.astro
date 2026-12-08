@@ -3,12 +3,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import Button from "../components/ui/Button.astro";
 import Card from "../components/ui/Card.astro";
-import FieldPhoto from "../components/FieldPhoto.astro";
 import { site } from "../data/site";
 
 const contactPaths = [
   {
-    icon: "handshake",
+    icon: "map",
     title: "Event partnership",
     text: "Tell us your event date, location, expected attendance, venue setup and the support you need. Include your medical and security plan.",
     href: site.forms.partnership,
@@ -28,14 +27,13 @@ const contactPaths = [
   <PageHero
     title="Contact Safe Journey Sanctum"
     text="Email us for planning or other non-urgent questions. For an on-site emergency, contact venue medical or security staff immediately."
-    art="contact"
     compact
   />
 
   <section class="section">
     <div class="site-container contact-layout">
+      <p class="contact-email">You can also write directly to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
       <div class="contact-paths">
-        <p class="contact-email">You can also write directly to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
         {
           contactPaths.map((path) => (
             <Card icon={path.icon} class="service-card">
@@ -46,7 +44,6 @@ const contactPaths = [
           ))
         }
       </div>
-      <FieldPhoto class="contact-photo" src="/assets/events/ck2026/team_portrait.jpeg" alt="Safe Journey Sanctum volunteers gathered together inside the sanctuary tent" sizes="(max-width: 767px) calc(100vw - 3rem), (max-width: 900px) calc(100vw - 4rem), (max-width: 1360px) 40vw, 511px" />
     </div>
   </section>
 
@@ -58,12 +55,10 @@ const contactPaths = [
 </BaseLayout>
 
 <style>
-  .contact-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr); gap: 40px; align-items: start; }
-  .contact-paths { display: grid; gap: 24px; }
-  :global(.contact-photo) { width: 100%; height: auto; border-radius: 12px; }
-  @media (max-width: 900px) { .contact-layout { grid-template-columns: 1fr; } }
-
-  .contact-email { overflow-wrap: anywhere; }
+  .contact-layout { max-width: 64rem; }
+  .contact-paths { display: grid; gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact-email { margin-bottom: 24px; overflow-wrap: anywhere; }
+  .contact-email a { color: var(--link-strong); text-decoration: underline; }
 
   .service-card h2 {
     font-size: 1.22rem;
@@ -79,5 +74,9 @@ const contactPaths = [
     align-self: flex-start;
     margin-top: auto;
     overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 760px) {
+    .contact-paths { grid-template-columns: 1fr; }
   }
 </style>
