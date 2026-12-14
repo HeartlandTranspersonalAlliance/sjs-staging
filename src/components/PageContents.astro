@@ -19,6 +19,7 @@ const { id, items } = Astro.props;
 <style>
   .page-contents {
     align-items: baseline;
+    justify-content: center;
     border-block: 1px solid var(--line);
     display: flex;
     flex-wrap: wrap;
@@ -35,6 +36,8 @@ const { id, items } = Astro.props;
   }
 
   .page-contents ul {
+    justify-content: center;
+    text-align: center;
     display: flex;
     flex-wrap: wrap;
     gap: 0 0.75rem;
@@ -51,6 +54,7 @@ const { id, items } = Astro.props;
 
   .page-contents a {
     align-items: center;
+    justify-content: center;
     display: inline-flex;
     min-height: 44px;
     padding-block: 0.25rem;
@@ -83,6 +87,9 @@ const { id, items } = Astro.props;
     @container (min-width: 16.75rem) {
       .page-contents ul {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .page-contents li:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
       }
     }
   }

@@ -22,36 +22,49 @@ export const site = {
   },
   social: [
     {
-      label: "GitHub",
-      url: "https://github.com/psychedelicsocietyofkansascity"
+      label: "HTA on GitHub",
+      url: "https://github.com/HeartlandTranspersonalAlliance"
     }
   ]
 };
 
-export const supportNavItem = { label: "Get support", href: "/faq/#getting-support" };
-
-export const navItems = [
-  { label: "Resources", href: "/resources/" },
-  { label: "For organizers", href: "/organizers/" }
-];
-
 export const commitmentPath = "/our-commitment-to-you/";
 
-export const secondaryNavItems = [
-  { label: "About", href: "/about/" },
-  { label: "FAQ", href: "/faq/" },
-  { label: "News", href: "/news/" },
-  { label: "Contact", href: "/contact/" },
-  { label: "Our commitment to you", href: commitmentPath },
-  { label: "Our Model", href: "/model/" },
-  { label: "Training", href: "/training/" },
-  { label: "Events", href: "/events/" },
-  { label: "Donate", href: "/donate/" }
-];
+const support = { label: "Get support", href: "/faq/#getting-support" };
+const resources = { label: "Resources", href: "/resources/" };
+const organizers = { label: "For organizers", href: "/organizers/" };
+export const volunteerNavItem = { label: "Volunteer", href: "/volunteer/" };
 
-export const primaryCtas = [
-  { label: "Volunteer with SJS", href: "/volunteer/" },
-  { label: "For organizers", href: "/organizers/" }
+export const primaryNavItems = [support, resources, organizers];
+export const navigationGroups = [
+  {
+    title: "At an event",
+    links: [
+      support,
+      resources,
+      { label: "What to expect", href: "/model/" },
+      { label: "FAQ", href: "/faq/" },
+      { label: "Events", href: "/events/" }
+    ]
+  },
+  {
+    title: "About SJS",
+    links: [
+      { label: "Who we are", href: "/about/" },
+      { label: "Our commitment to you", href: commitmentPath },
+      { label: "News and recaps", href: "/news/" },
+      { label: "Contact", href: "/contact/" }
+    ]
+  },
+  {
+    title: "Get involved",
+    links: [
+      volunteerNavItem,
+      organizers,
+      { label: "Group training", href: "/training/" },
+      { label: "Donate", href: "/donate/" }
+    ]
+  }
 ];
 
 export const volunteerTraining = "You’ll complete a two-hour training course developed by Dr. Christine Ziemer.";
@@ -63,23 +76,23 @@ export const emergencyGuidance = "In a medical emergency, call 911 or get help f
 export const carePrinciples = [
   {
     icon: "heart",
-    title: "Trauma-informed",
-    text: "We explain what to expect and give guests choices about the support they receive."
+    title: "We offer choices",
+    text: "Our approach is trauma-informed. We explain what to expect and let you choose what feels helpful."
   },
   {
     icon: "message",
-    title: "Consent-first",
+    title: "We ask for consent",
     text: "We ask before offering support, moving your belongings or changing things around you. You can tell us to stop."
   },
   {
     icon: "ear",
-    title: "Listen without directing",
-    text: "We listen without judgment and let you make sense of your experience in your own way."
+    title: "We listen without directing",
+    text: "You can talk without being judged. You decide what your experience means."
   },
   {
     icon: "shield",
-    title: "Know when to get help",
-    text: "Training includes de-escalation, overdose awareness, Narcan response basics, and clear escalation to medical or security teams."
+    title: "We know when to get help",
+    text: "Volunteers learn how to ease tense situations and when to call medical or security staff. Training covers overdose awareness and the basics of responding with naloxone (Narcan)."
   }
 ];
 

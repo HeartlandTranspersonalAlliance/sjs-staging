@@ -98,13 +98,14 @@ const commitments = [
   .commitment-jumps {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: .65rem;
     margin: 0 0 clamp(1.5rem, 4vw, 2.5rem);
   }
   .commitment-jumps a {
     display: inline-flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     gap: .75rem;
     min-height: 2.75rem;
     padding: .45rem .9rem;
@@ -117,12 +118,12 @@ const commitments = [
   }
   .commitment-jumps a:hover { background: var(--control-bg-hover); }
   .commitment-jumps span { color: var(--amber); }
-  .commitment-list { display: grid; gap: 1.15rem; max-width: 64rem; }
+  .commitment-list { display: grid; gap: 1.15rem; max-width: 52rem; margin-inline: auto; }
   .commitment-card {
     --accent: var(--sage);
     padding: clamp(1.25rem, 4vw, 2.7rem);
     border: 1px solid var(--line);
-    border-inline-start: .25rem solid var(--accent);
+    border-block-start: .25rem solid var(--accent);
     border-radius: .9rem;
     background: var(--surface);
     scroll-margin-top: 6.5rem;
@@ -130,7 +131,7 @@ const commitments = [
   #organizers { --accent: var(--amber); }
   #volunteers { --accent: var(--violet); }
   .commitment-card:target { border-color: var(--accent); }
-  .section-label { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem; margin-bottom: .7rem; }
+  .section-label { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: .7rem; margin-bottom: .7rem; }
   .section-label .eyebrow { margin: 0; color: var(--accent); }
   .commitment-icon {
     display: grid;
@@ -143,8 +144,8 @@ const commitments = [
     color: var(--accent);
     font-size: 1.3rem;
   }
-  .commitment-copy h2 { margin: 0 0 .7rem; max-width: 32ch; }
-  .commitment-copy p { margin: 0 0 .85rem; max-width: 65ch; color: var(--muted); }
+  .commitment-copy h2 { margin: 0 auto .7rem; max-width: 32ch; }
+  .commitment-copy p { margin: 0 auto .85rem; max-width: 65ch; color: var(--muted); }
   .growth-note { border-top: 1px solid var(--line); margin-top: 1.25rem; padding-top: 1.15rem; }
   .growth-note h3 { margin: 0 0 .5rem; color: var(--accent); }
   .commitment-copy :global(.button) { margin-top: .25rem; }

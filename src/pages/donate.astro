@@ -16,8 +16,8 @@ import { withBase } from "../utils/paths";
     <div class="prose" slot="actions">
       <Button variant="primary" href={site.forms.donationInquiry}>Ask about donating</Button>
       <p>
-        Email us about making a one-time or monthly gift for SJS through{" "}
-        <a href={site.parentOrg.url}>Heartland Transpersonal Alliance</a>, our parent nonprofit.
+        Email <a href={site.forms.donationInquiry}>{site.email}</a> for instructions on making a one-time or monthly gift
+        for SJS through <a href={site.parentOrg.url}>Heartland Transpersonal Alliance</a>, our parent nonprofit.
       </p>
     </div>
   </PageHero>
@@ -64,13 +64,11 @@ import { withBase } from "../utils/paths";
 </BaseLayout>
 
 <style>
-  .gift-uses { align-items: start; }
-
-  figure { margin: 0; }
+  figure { margin: 0 auto; }
   figure :global(img) { display: block; width: min(100%, 26rem); height: auto; border-radius: .75rem; }
   figcaption { margin-block-start: .5rem; color: var(--muted-soft); font-size: .9rem; }
 
-  .other-gifts { margin-block-start: 1rem; }
+  .other-gifts { align-items: stretch; margin-block-start: 1rem; }
   .gift-option { padding: clamp(1.125rem, 3vw, 1.65rem); }
   .gift-option h3 { margin: 0; }
 </style>

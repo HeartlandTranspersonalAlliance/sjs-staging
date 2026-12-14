@@ -29,7 +29,7 @@ import { withBase } from "../utils/paths";
     display: flex;
     flex-wrap: wrap;
     gap: 0.875rem 1.5rem;
-    justify-content: space-between;
+    justify-content: center;
   }
 
   .emergency-copy {
@@ -44,12 +44,14 @@ import { withBase } from "../utils/paths";
 
   .emergency-notice p:last-child {
     color: var(--muted);
+    margin-inline: auto;
     max-width: 64ch;
   }
 
   .emergency-actions {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 0.5rem;
     max-width: 100%;
   }

@@ -1,9 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import EmergencyNotice from "../components/EmergencyNotice.astro";
 import PageHero from "../components/PageHero.astro";
 import Button from "../components/ui/Button.astro";
 import Card from "../components/ui/Card.astro";
-import { emergencyGuidance, site } from "../data/site";
+import { site } from "../data/site";
 import { withBase } from "../utils/paths";
 ---
 
@@ -16,38 +17,39 @@ import { withBase } from "../utils/paths";
     <p slot="actions" class="contact-email"><a href={site.forms.contact}>{site.email}</a></p>
   </PageHero>
 
-  <div class="section-tight">
-    <div class="site-container contact-layout">
-      <section class="notice event-contact" aria-labelledby="help-at-an-event">
-        <h2 id="help-at-an-event">Help at an event</h2>
-        <p>{emergencyGuidance}</p>
-        <p>To find the sanctuary, ask venue staff where it is and when it’s open.</p>
-      </section>
+  <EmergencyNotice />
 
-      <Card icon="map" class="service-card event-contact">
-        <h2>Planning an event?</h2>
-        <p class="prose">Tell us the date, location, expected attendance and support you need. The <a href={withBase("/organizers/#event-details")}>event planning checklist</a> covers what to include.</p>
-        <Button variant="ghost" size="sm" href={site.forms.partnership}>Email about your event</Button>
-      </Card>
+  <section class="section-tight">
+    <div class="site-container">
+      <div class="prose">
+        <h2>Looking for the sanctuary?</h2>
+        <p>Ask venue staff where to find us and when we’re open.{" "}
+          <a href={withBase("/faq/#getting-support")}>Learn about free peer support at an event</a>.</p>
+      </div>
+      <div class="card-grid contact-options">
+        <Card icon="map" class="service-card">
+          <h2>Planning an event?</h2>
+          <p>Include the date, location, expected attendance and support you need. Use our{" "}
+            <a href={withBase("/organizers/#event-details")}>event planning checklist</a> to prepare.</p>
+          <Button class="card-action" variant="ghost" href={site.forms.partnership}>Email about your event</Button>
+        </Card>
+        <Card icon="users" class="service-card">
+          <h2>Want to volunteer?</h2>
+          <p>Check the age requirement, shift length and training before you start the application.</p>
+          <Button class="card-action" variant="ghost" href="/volunteer/#before-you-apply">See volunteer requirements</Button>
+        </Card>
+        <Card icon="gift" class="service-card">
+          <h2>Want to give?</h2>
+          <p>Find out how to offer supplies, sponsor a sanctuary or ask about a financial gift.</p>
+          <Button class="card-action" variant="ghost" href="/donate/">Explore ways to give</Button>
+        </Card>
+      </div>
     </div>
-  </div>
+  </section>
 </BaseLayout>
 
 <style>
-  .contact-layout { display: grid; gap: 24px; }
+  .contact-options { margin-top: 2rem; }
   .contact-email { margin: 0; overflow-wrap: anywhere; }
   .contact-email a { color: var(--link-strong); font-weight: 750; text-decoration: underline; }
-  .event-contact { max-width: 46rem; }
-
-  .event-contact h2 {
-    font-size: 1.22rem;
-    margin: 0 0 10px;
-  }
-
-  .event-contact p {
-    color: var(--muted);
-  }
-
-  .event-contact p + p { margin-top: .6rem; }
-  .event-contact :global(.button) { align-self: flex-start; margin-top: 1rem; }
 </style>
