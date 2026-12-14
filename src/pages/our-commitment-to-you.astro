@@ -1,0 +1,154 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import Icon from "../components/Icon.astro";
+import Button from "../components/ui/Button.astro";
+import { withBase } from "../utils/paths";
+
+const commitments = [
+  {
+    id: "guests",
+    audience: "For guests",
+    icon: "heart",
+    title: "Free support at the sanctuary",
+    paragraphs: [
+      "Peer support and other services at the sanctuary are free. We also provide supplies at no cost when available, including hearing protection, fentanyl test kits and evidence-based information cards."
+    ],
+    href: "/faq/#getting-support",
+    link: "What to expect at the sanctuary"
+  },
+  {
+    id: "organizers",
+    audience: "For event organizers",
+    icon: "map",
+    title: "Sanctuary hours we plan together",
+    paragraphs: [
+      "We agree on sanctuary hours with your event team. We aim to staff the sanctuary from opening through closing, including around-the-clock coverage at multi-day festivals when feasible and approved by organizers.",
+      "Before doors open, we agree with your event, safety, medical and security teams on who does what, how to reach each other and how to help guests reach the right team. We follow that plan throughout the event."
+    ],
+    href: "/organizers/#event-details",
+    link: "Plan support for your event"
+  },
+  {
+    id: "volunteers",
+    audience: "For volunteers",
+    icon: "users",
+    title: "Training and backup",
+    paragraphs: [
+      "We give volunteers training and a briefing before the event, backup during each shift and time to talk afterward.",
+      "Wear the SJS shirt we provide so guests know who to ask for help. We encourage you to dress like yourself so people feel comfortable approaching you."
+    ],
+    growth: {
+      title: "Growth, learning, and accountability",
+      text: "We encourage volunteers to ask questions, seek feedback and learn from mistakes. When someone is harmed, we listen to the people affected, take responsibility and look for ways to repair the harm and prevent it from happening again. We act immediately when anyone’s safety is at risk."
+    },
+    href: "/volunteer/#before-you-apply",
+    link: "See volunteer requirements"
+  }
+];
+---
+
+<BaseLayout
+  title="Our Commitment to You"
+  description="What Safe Journey Sanctum promises guests, event organizers, and volunteers: no-cost harm reduction, coordinated event coverage, and support for the people who provide it."
+>
+  <PageHero
+    eyebrow="Safe Journey Sanctum"
+    title="Our commitment to you"
+    text="These are the promises we make to guests, event organizers and volunteers."
+    compact
+  />
+
+  <div class="site-container commitment-content">
+    <nav class="commitment-jumps" aria-label="Jump to a commitment">
+      {commitments.map(({ id, audience }) => (
+        <a href={`#${id}`}>{audience}<span aria-hidden="true">↓</span></a>
+      ))}
+    </nav>
+
+    <div class="commitment-list">
+      {commitments.map(({ id, audience, icon, title, paragraphs, growth, href, link }) => (
+        <section id={id} class="commitment-card" aria-labelledby={`${id}-title`}>
+          <div class="section-label">
+            <span class="commitment-icon" aria-hidden="true"><Icon name={icon} /></span>
+            <p class="eyebrow">{audience}</p>
+          </div>
+          <div class="commitment-copy">
+            <h2 id={`${id}-title`}>{title}</h2>
+            {paragraphs.map(paragraph => <p>{paragraph}</p>)}
+            {growth && (
+              <div class="growth-note">
+                <h3 id="volunteer-growth">{growth.title}</h3>
+                <p>{growth.text}</p>
+                <p class="prose"><a href={withBase("/contact/")}>Ask about our volunteer conduct policies</a></p>
+              </div>
+            )}
+            <Button variant="ghost" href={href}>{link}</Button>
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .commitment-content {
+    padding-block: 1.25rem clamp(3.5rem, 7vw, 6rem);
+  }
+  .commitment-jumps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem;
+    margin: 0 0 clamp(1.5rem, 4vw, 2.5rem);
+  }
+  .commitment-jumps a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    min-height: 2.75rem;
+    padding: .45rem .9rem;
+    border: 1px solid var(--line);
+    border-radius: .65rem;
+    background: var(--control-bg);
+    color: var(--ink);
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .commitment-jumps a:hover { background: var(--control-bg-hover); }
+  .commitment-jumps span { color: var(--amber); }
+  .commitment-list { display: grid; gap: 1.15rem; max-width: 64rem; }
+  .commitment-card {
+    --accent: var(--sage);
+    padding: clamp(1.25rem, 4vw, 2.7rem);
+    border: 1px solid var(--line);
+    border-inline-start: .25rem solid var(--accent);
+    border-radius: .9rem;
+    background: var(--surface);
+    scroll-margin-top: 6.5rem;
+  }
+  #organizers { --accent: var(--amber); }
+  #volunteers { --accent: var(--violet); }
+  .commitment-card:target { border-color: var(--accent); }
+  .section-label { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem; margin-bottom: .7rem; }
+  .section-label .eyebrow { margin: 0; color: var(--accent); }
+  .commitment-icon {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    background: var(--control-bg);
+    border: 1px solid var(--line);
+    border-radius: .65rem;
+    color: var(--accent);
+    font-size: 1.3rem;
+  }
+  .commitment-copy h2 { margin: 0 0 .7rem; max-width: 32ch; }
+  .commitment-copy p { margin: 0 0 .85rem; max-width: 65ch; color: var(--muted); }
+  .growth-note { border-top: 1px solid var(--line); margin-top: 1.25rem; padding-top: 1.15rem; }
+  .growth-note h3 { margin: 0 0 .5rem; color: var(--accent); }
+  .commitment-copy :global(.button) { margin-top: .25rem; }
+  @media (max-width: 410px) {
+    .commitment-jumps { display: grid; }
+  }
+</style>

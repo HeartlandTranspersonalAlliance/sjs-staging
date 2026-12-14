@@ -15,12 +15,18 @@ interface Props {
   title: string;
   description?: string;
   image?: string;
+  isNotFound?: boolean;
 }
 
-const { title, description = site.description, image = "/assets/events/ck2026/outside-sanctuary-welcome-night.jpeg" } = Astro.props;
+const {
+  title,
+  description = site.description,
+  image = "/assets/events/ck2026/inside-sanctuary-night.jpeg",
+  isNotFound = false
+} = Astro.props;
 const pageTitle = title === site.name ? title : `${title} | ${site.name}`;
 const siteRoot = Astro.site ?? new URL(site.url);
-const canonical = absoluteUrl(Astro.url.pathname, siteRoot);
+const canonical = isNotFound ? undefined : absoluteUrl(Astro.url.pathname, siteRoot);
 const isStaging = siteRoot.hostname === "heartlandtranspersonalalliance.github.io";
 const favicon = await getImage({ src: logo, width: 64, height: 64, format: "png" });
 const previewVars = `--sjs-logo-url: url("${assetPath("/assets/sjslogo.png")}");`;
@@ -63,13 +69,16 @@ const pageTransition = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    {isStaging && <meta name="robots" content="noindex, follow" />}
-    <link rel="canonical" href={canonical} />
+    {(isStaging || isNotFound) && <meta name="robots" content="noindex, follow" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    {!isStaging && !isNotFound && (
+      <link rel="alternate" type="application/atom+xml" title={`${site.name} news`} href={assetPath("/feed.xml")} />
+    )}
     <link rel="icon" href={favicon.src} type="image/png" sizes="64x64" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonical} />
+    {canonical && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={absoluteUrl(image, siteRoot)} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href={frauncesUrl} as="font" type="font/woff2" crossorigin />

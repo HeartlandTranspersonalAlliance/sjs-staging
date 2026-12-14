@@ -1,71 +1,76 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
-import Icon from "../components/Icon.astro";
-import { supportOptions } from "../data/site";
+import FieldPhoto from "../components/FieldPhoto.astro";
+import Button from "../components/ui/Button.astro";
+import { site } from "../data/site";
+import { withBase } from "../utils/paths";
 ---
 
-<BaseLayout title="Donate" description="Support SJS through donations, recurring gifts, supplies, sponsorship, and event partnerships.">
+<BaseLayout title="Donate" description="Ask about donating money or supplies to Safe Journey Sanctum or sponsoring a sanctuary.">
   <PageHero
-    title="Support Safe Journey Sanctum"
-    text="Your gift helps us stock the sanctuary, train volunteers and prepare for events."
-    art="support"
-  />
+    title="Donate to Safe Journey Sanctum"
+    text="Your gift helps us stock the sanctuary, train volunteers, and prepare for events."
+    compact
+  >
+    <div class="prose" slot="actions">
+      <Button variant="primary" href={site.forms.donationInquiry}>Ask about donating</Button>
+      <p>
+        Email us about making a one-time or monthly gift for SJS through{" "}
+        <a href={site.parentOrg.url}>Heartland Transpersonal Alliance</a>, our parent nonprofit.
+      </p>
+    </div>
+  </PageHero>
 
-  <section class="section">
-    <div class="site-container">
-      <div class="notice">
-        Donations are processed through Heartland Transpersonal Alliance, the 501(c)(3) nonprofit home for Safe Journey Sanctum.
+  <section class="section-tight reading-surface" aria-labelledby="gift-uses">
+    <div class="site-container two-grid gift-uses">
+      <div class="prose">
+        <h2 id="gift-uses">What your gift pays for</h2>
+        <ul class="content-list">
+          <li>Soft flooring, blankets, cushions, lighting, and signs</li>
+          <li>Free supplies and printed harm-reduction information for guests</li>
+          <li>Volunteer training and meals during shifts</li>
+          <li>Storage, transportation, and community outreach</li>
+        </ul>
       </div>
-      <div class="card-grid support-grid">
-        {
-          supportOptions.map((option) => (
-            <article class="surface service-card">
-              <span class="card-icon" aria-hidden="true"><Icon name={option.icon} /></span>
-              <h2>{option.title}</h2>
-              <p>{option.text}</p>
-              <a class="button button-ghost card-action" href={option.href}>{option.label}</a>
-            </article>
-          ))
-        }
-      </div>
+      <figure>
+        <FieldPhoto
+          src="/assets/events/ck2026/inside-sanctuary-night.jpeg"
+          alt="Blankets, cushions, and lights inside the sanctuary at Cosmic Kinection"
+          sizes="(max-width: 452px) calc(100vw - 2.25rem), 416px"
+        />
+        <figcaption>The sanctuary at Cosmic Kinection 2026</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="section-tight band">
-    <div class="site-container split-grid">
-      <div>
-        <h2>What your gift pays for</h2>
+  <section class="section-tight" aria-labelledby="other-ways-to-give">
+    <div class="site-container">
+      <h2 id="other-ways-to-give">Other ways to give</h2>
+      <div class="two-grid other-gifts">
+        <div class="surface prose gift-option">
+          <h3>Give supplies</h3>
+          <p>Ask what we can use at upcoming events, such as blankets, cushions, or art materials.</p>
+          <Button variant="ghost" href={site.forms.wishlist}>Ask what supplies we need</Button>
+        </div>
+        <div class="surface prose gift-option">
+          <h3>Sponsor a sanctuary</h3>
+          <p>Help cover the cost of supplies or <a href={withBase("/organizers/#event-details")}>plan sanctuary support for your event</a>.</p>
+          <Button variant="ghost" href={site.forms.sponsorship}>Ask about sponsorship</Button>
+        </div>
       </div>
-      <ul class="content-list">
-        <li>Soft flooring, blankets, cushions, lighting, and signage</li>
-        <li>Overdose education materials and preparation for event response</li>
-        <li>Volunteer training, meals, documentation, and debriefs</li>
-        <li>Storage, transportation, printing, and community outreach</li>
-      </ul>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .support-grid {
-    margin-top: 26px;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  .gift-uses { align-items: start; }
 
-  .service-card h2 {
-    font-size: 1.22rem;
-    margin: 0 0 10px;
-  }
+  figure { margin: 0; }
+  figure :global(img) { display: block; width: min(100%, 26rem); height: auto; border-radius: .75rem; }
+  figcaption { margin-block-start: .5rem; color: var(--muted-soft); font-size: .9rem; }
 
-  .service-card p {
-    color: var(--muted);
-    margin-bottom: 16px;
-  }
-
-  @media (max-width: 760px) {
-    .support-grid {
-      grid-template-columns: 1fr;
-    }
-  }
+  .other-gifts { margin-block-start: 1rem; }
+  .gift-option { padding: clamp(1.125rem, 3vw, 1.65rem); }
+  .gift-option h3 { margin: 0; }
 </style>
