@@ -1,16 +1,20 @@
 ---
-import { navItems, secondaryNavItems, site, supportNavItem } from "../data/site";
+import { navigationGroups, primaryNavItems, site, volunteerNavItem } from "../data/site";
 import Icon from "./Icon.astro";
 import { withBase, withoutBase } from "../utils/paths";
 import { Image } from "astro:assets";
 import logo from "../../public/assets/sjslogo.png";
 
 const currentPath = withoutBase(Astro.url.pathname);
-const primaryNavItems = [supportNavItem, ...navItems];
-const volunteerNavItem = { label: "Volunteer", href: "/volunteer/" };
-const mobileNavItems = [...primaryNavItems, volunteerNavItem, ...secondaryNavItems];
+const mobileNavItems = [...primaryNavItems, volunteerNavItem];
+const secondaryGroups = navigationGroups.map(({ title, links }) => ({
+  title,
+  links: links.filter(item => !mobileNavItems.some(primary => primary.href === item.href))
+}));
 
 function isCurrentPage(href: string): boolean {
+  // The FAQ page owns the current-page marker, even when linked to a section.
+  if (href.includes("#")) return false;
   const normalizedHref = href.endsWith("/") ? href : `${href}/`;
   const normalizedPath = currentPath.endsWith("/") ? currentPath : `${currentPath}/`;
 
@@ -39,16 +43,19 @@ function isCurrentPage(href: string): boolean {
           role="button"
           aria-label="More pages"
           aria-controls="more-navigation"
-          class:list={{ "has-current": secondaryNavItems.some((item) => isCurrentPage(item.href)) }}
+          class:list={{ "has-current": secondaryGroups.some(group => group.links.some(item => isCurrentPage(item.href))) }}
         >More</summary>
         <div class="more-panel" id="more-navigation">
-          {
-            secondaryNavItems.map((item) => (
-              <a href={withBase(item.href)} aria-current={isCurrentPage(item.href) ? "page" : undefined}>
-                {item.label}
-              </a>
-            ))
-          }
+          {secondaryGroups.map(group => (
+            <div class="menu-group" role="group" aria-label={group.title}>
+              <p class="eyebrow">{group.title}</p>
+              {group.links.map(item => (
+                <a href={withBase(item.href)} aria-current={isCurrentPage(item.href) ? "page" : undefined}>
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          ))}
         </div>
       </details>
     </div>
@@ -73,6 +80,16 @@ function isCurrentPage(href: string): boolean {
               </a>
             ))
           }
+          {secondaryGroups.map(group => (
+            <div class="menu-group" role="group" aria-label={group.title}>
+              <p class="eyebrow">{group.title}</p>
+              {group.links.map(item => (
+                <a href={withBase(item.href)} aria-current={isCurrentPage(item.href) ? "page" : undefined}>
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          ))}
         </div>
       </details>
     </div>
@@ -126,11 +143,17 @@ function isCurrentPage(href: string): boolean {
       }
     });
   });
-  window.matchMedia("(min-width: 1024px)").addEventListener("change", closeMenus);
+  // The responsive breakpoint also changes when a reader enlarges the type.
+  new ResizeObserver(() => {
+    document.querySelectorAll<HTMLDetailsElement>(".site-header details[open]").forEach(menu => {
+      if (!menu.getClientRects().length) closeMenu(menu);
+    });
+  }).observe(document.documentElement);
 </script>
 
 <style>
   .site-header {
+    container-type: inline-size;
     backdrop-filter: blur(16px);
     background: var(--header-bg);
     border-bottom: 1px solid var(--header-border);
@@ -165,12 +188,13 @@ function isCurrentPage(href: string): boolean {
     left: 16px;
     padding: 8px 12px;
     position: absolute;
-    top: -48px;
+    top: 0;
+    transform: translateY(-110%);
     z-index: 50;
   }
 
   .skip-link:focus {
-    top: 12px;
+    transform: translateY(12px);
   }
 
   .nav-shell {
@@ -304,7 +328,7 @@ function isCurrentPage(href: string): boolean {
     box-shadow: 0 24px 80px var(--shadow);
     display: grid;
     gap: 4px;
-    min-width: 13rem;
+    width: min(16rem, calc(100vw - 2rem));
     max-height: calc(100dvh - 88px);
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -315,11 +339,25 @@ function isCurrentPage(href: string): boolean {
     z-index: 2;
   }
 
+  .menu-group {
+    display: grid;
+    gap: 2px;
+    text-align: center;
+  }
+
+  .menu-group .eyebrow { padding: .4rem 0 .15rem; }
+
+  .menu-group:not(:first-child) {
+    border-top: 1px solid var(--line);
+    padding-top: .35rem;
+  }
+
   .more-panel a {
+    white-space: normal;
     border-radius: 6px;
     color: var(--ink);
     font-weight: 800;
-    padding: 10px 12px;
+    padding: 8px 12px;
     text-decoration: none;
   }
 
@@ -403,7 +441,7 @@ function isCurrentPage(href: string): boolean {
     box-shadow: 0 24px 80px var(--shadow);
     display: grid;
     gap: 4px;
-    min-width: min(20rem, calc(100vw - 2rem));
+    width: min(20rem, calc(100vw - 2 * var(--site-gutter)));
     padding: 12px;
     position: absolute;
     right: 0;
@@ -415,6 +453,8 @@ function isCurrentPage(href: string): boolean {
   }
 
   .mobile-panel a {
+    justify-content: center;
+    text-align: center;
     align-items: center;
     border-radius: 6px;
     color: var(--ink);
@@ -447,7 +487,7 @@ function isCurrentPage(href: string): boolean {
     text-underline-offset: 0.16em;
   }
 
-  @media (width < 1024px) {
+  @container (width < 64rem) {
     .desktop-links,
     .nav-volunteer {
       display: none;
@@ -458,14 +498,18 @@ function isCurrentPage(href: string): boolean {
     }
   }
 
-  @media (max-width: 480px) {
+  @container (width <= 30rem) {
     .nav-shell {
       gap: 12px;
     }
 
     .brand span {
-      max-width: 160px;
+      max-width: 10rem;
       overflow-wrap: anywhere;
     }
+  }
+  @container (width < 19rem) {
+    .brand span { display: none; }
+    .brand::after { content: "SJS"; }
   }
 </style>

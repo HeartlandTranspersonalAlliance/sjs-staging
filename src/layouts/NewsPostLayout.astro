@@ -26,7 +26,7 @@ const isEventRecap = post.data.category === "field recap";
           <div>
             <a class="back-link" href={withBase("/news/")}>Back to news</a>
             <p class="post-meta">
-              {post.data.category} <span aria-hidden="true">·</span>{" "}
+              {isEventRecap ? "Event recap" : post.data.category} <span aria-hidden="true">·</span>{" "}
               <time datetime={post.data.date.toISOString().slice(0, 10)}>
                 {formatDate(post.data.date, { month: "long", day: "numeric", year: "numeric" })}
               </time>
@@ -71,7 +71,9 @@ const isEventRecap = post.data.category === "field recap";
   }
 
   .post-hero-inner {
-    align-items: start;
+    align-items: center;
+    justify-items: center;
+    margin-inline: auto;
     display: grid;
     gap: clamp(1.125rem, 3vw, 2rem);
     grid-template-columns: minmax(0, 1fr);
@@ -102,6 +104,7 @@ const isEventRecap = post.data.category === "field recap";
   }
 
   .post-body { padding-block: clamp(1.4rem, 3.2vw, 3.25rem); }
+  .post-body .prose { text-align: start; }
   .post-next { margin-block-start: 1.75rem; padding-block-start: 1.25rem; border-block-start: 1px solid var(--line); }
 
   @media (min-width: 48em) {

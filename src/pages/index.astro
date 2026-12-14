@@ -20,8 +20,8 @@ const posts = (await getCollection("news"))
       <div>
         <h1>A quiet place and peer support at Midwest events</h1>
         <p class="lede">
-          We set up a sanctuary at festivals, concerts and community events. Stop by if you feel overwhelmed or
-          disoriented, or just need a quieter place to sit.
+          Safe Journey Sanctum (SJS) offers free peer support at festivals, concerts and community events.
+          Stop by if you feel overwhelmed, want someone to listen or just need a quieter place to sit.
         </p>
         <div class="button-row" role="group" aria-label="Primary actions">
           <Button variant="amber" href="/faq/#getting-support">Get support at an event</Button>
@@ -45,7 +45,6 @@ const posts = (await getCollection("news"))
     <div class="site-container">
       <div class="commitment-announcement-inner">
         <div>
-          <p class="eyebrow">What you can count on</p>
           <h2 id="commitment-announcement-title">Our commitment to you</h2>
           <p>
             We don’t charge guests for support or supplies. We plan with event teams before doors open and make sure
@@ -65,7 +64,7 @@ const posts = (await getCollection("news"))
           You can sit quietly, talk with a volunteer or ask for free earplugs if we have them. You don’t have to explain
           why you came in. We offer peer support and can help you reach event medical staff if you need care.
         </p>
-        <Button variant="ghost" href="/model/">See how we work</Button>
+        <Button variant="ghost" href="/model/">See inside the sanctuary</Button>
       </div>
       <dl class="principles">
         {carePrinciples.map((principle) => (
@@ -102,8 +101,8 @@ const posts = (await getCollection("news"))
       <div class="site-container">
         <div class="section-heading latest-heading">
           <div class="prose">
-            <h2 id="home-news-title">News and field notes</h2>
-            <p>For upcoming dates, <a href={withBase("/events/")}>check the events page</a>.</p>
+            <h2 id="home-news-title">News and event recaps</h2>
+            <p><a href={withBase("/events/")}>Check upcoming event dates</a>.</p>
           </div>
           <Button variant="ghost" href="/news/">View all news</Button>
         </div>
@@ -111,6 +110,7 @@ const posts = (await getCollection("news"))
           {posts.map((post) => (
             <article>
               <p class="post-meta">
+                {post.data.category === "field recap" ? "Event recap" : post.data.category} ·{" "}
                 <time datetime={post.data.date.toISOString().slice(0, 10)}>
                   {formatDate(post.data.date, { month: "short", day: "numeric", year: "numeric" })}
                 </time>
@@ -128,10 +128,11 @@ const posts = (await getCollection("news"))
 </BaseLayout>
 
 <style>
-  .home-hero { padding-block: var(--section-space); }
+  .home-hero { padding-block: var(--section-space-tight); }
 
   .hero-grid {
-    align-items: start;
+    align-items: center;
+    justify-items: center;
     display: grid;
     gap: var(--pair-gap);
     grid-template-columns: minmax(0, 1fr);
@@ -146,32 +147,31 @@ const posts = (await getCollection("news"))
   .commitment-announcement-inner {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-start;
+    flex-direction: column;
+    align-items: center;
     gap: 1rem 2rem;
     padding: clamp(1.25rem, 3vw, 2.25rem);
     border: 1px solid var(--line);
-    border-inline-start: .25rem solid var(--amber);
+    border-block-start: .25rem solid var(--amber);
     border-radius: .9rem;
     background: var(--surface-strong);
   }
 
-  .commitment-announcement .eyebrow { color: var(--amber); margin-block-end: .4rem; }
   .commitment-announcement h2 { margin: 0; }
-  .commitment-announcement p:not(.eyebrow) { color: var(--muted); margin-block-start: .5rem; max-width: 61ch; }
+  .commitment-announcement p { color: var(--muted); margin-block-start: .5rem; max-width: 61ch; }
   .volunteer-band { background: var(--sjs-bg-soft); border-block: 1px solid var(--line); }
-  .principles { margin: 0; }
+  .principles { margin: 0 auto; max-width: 55ch; }
   .principles div + div { border-block-start: 1px solid var(--line); margin-block-start: 1rem; padding-block-start: 1rem; }
   dt { font-weight: 800; color: var(--ink); }
   dd { margin: .25rem 0 0; color: var(--muted); }
-  .latest-heading { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 1rem; }
-  .news-list { display: grid; gap: 1.25rem; max-width: 70ch; }
+  .latest-heading { display: grid; justify-items: center; gap: 1rem; }
+  .news-list { display: grid; gap: var(--pair-gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
   .news-list article { border-block-start: 1px solid var(--line); padding-block-start: 1rem; }
   .news-list p { color: var(--muted); }
-  .news-list .post-meta { color: var(--muted-soft); font-size: .9rem; }
+  .news-list .post-meta { color: var(--moss); font-size: .95rem; font-weight: 700; }
+  .post-meta::first-letter { text-transform: uppercase; }
 
   @media (min-width: 56rem) {
     .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); }
-    figure { justify-self: end; }
   }
 </style>

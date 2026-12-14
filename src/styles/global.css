@@ -247,7 +247,7 @@ h4 {
   font-weight: 720;
   line-height: 1.08;
   letter-spacing: 0;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 h1 {
@@ -286,6 +286,14 @@ p {
   width: min(var(--site-width), calc(100% - 2 * var(--site-gutter)));
   margin-inline: auto;
 }
+
+/* Center short explanations and actions. Keep a consistent reading edge for
+   multi-line lists, disclosure rows and article bodies. */
+main { text-align: center; }
+main :where(ul, ol, details) { text-align: start; }
+main :where(h1, .lede, .prose, .section-heading > h2) { margin-inline: auto; }
+main :where(.lede, figcaption, .emergency-copy p) { text-wrap: balance; }
+.centered-copy > * + * { margin-block-start: 1.25rem; }
 
 .section {
   padding-block: var(--section-space);
@@ -335,6 +343,7 @@ p {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+  justify-content: center;
 }
 
 .button {
@@ -372,7 +381,7 @@ p {
 .section-action { margin-top: 20px; }
 
 .card-action {
-  align-self: flex-start;
+  align-self: center;
   margin-top: auto;
 }
 
@@ -384,7 +393,7 @@ p {
   display: inline-block;
   padding-block: 8px;
   text-decoration: underline;
-  text-decoration-color: var(--line);
+  text-decoration-color: var(--violet);
   text-underline-offset: 0.2em;
 }
 
@@ -476,7 +485,7 @@ p {
 
 .two-grid,
 .split-grid {
-  align-items: start;
+  align-items: center;
   display: grid;
   gap: var(--pair-gap);
 }
@@ -529,8 +538,8 @@ p {
   padding: 26px;
 }
 
-:is(.ui-card, .resource-card, .metric-card) > .card-icon {
-  align-self: flex-start;
+:is(.ui-card, .service-card, .resource-card, .metric-card) > .card-icon {
+  align-self: center;
 }
 
 :is(.ui-card, .resource-card, .metric-card) :is(h2, h3) {
@@ -582,22 +591,14 @@ p {
   margin-block-start: .5em;
 }
 
-.service-card a:not(.button),
-.resource-card a:not(.button),
-.metric-card a:not(.button) {
+:is(.service-card, .resource-card, .metric-card) a:not(.button) {
   color: var(--link-strong);
-  display: inline-flex;
-  font-weight: 800;
-  margin-top: auto;
-  padding-top: 1rem;
-  text-decoration: none;
-  text-underline-offset: 0.25rem;
+  font-weight: 750;
+  text-decoration-line: underline;
 }
 
-.service-card a:not(.button):hover,
-.resource-card a:not(.button):hover,
-.metric-card a:not(.button):hover {
-  text-decoration: underline;
+:is(.service-card, .resource-card, .metric-card) a:not(.button):hover {
+  color: var(--amber);
 }
 
 .band {
@@ -717,6 +718,7 @@ ul.link-list > li + li { margin-top: 0; }
 .resource-link:hover > span:first-child { text-decoration: underline; }
 
 .prose figure {
+  text-align: center;
   margin: 2rem 0;
 }
 

@@ -251,3 +251,63 @@ test('organizers and volunteers can find the current policies', async ({ page })
   await question.click();
   await expect(screening).toBeVisible();
 });
+
+test('menu and footer give the same names and destinations for each section', async ({ page }, testInfo) => {
+  await page.goto(base + 'training/');
+  const mobile = testInfo.project.name === 'mobile';
+  const menu = page.locator(mobile ? '.mobile-menu' : '.more-menu');
+  await menu.locator('summary').click();
+  await expect(menu.locator('[aria-current="page"]')).toHaveText('Group training');
+  const footer = page.getByRole('navigation', { name: 'Footer navigation' });
+  for (const name of ['At an event', 'About SJS', 'Get involved']) {
+    const group = menu.getByRole('group', { name, exact: true });
+    const section = footer.getByRole('region', { name, exact: true });
+    await expect(group).toBeVisible();
+    for (const link of await group.getByRole('link').all()) {
+      const label = (await link.innerText()).trim();
+      const target = await link.getAttribute('href');
+      expect(target).toBeTruthy();
+      await expect(section.getByRole('link', { name: label, exact: true })).toHaveAttribute('href', target!);
+    }
+  }
+  await menu.getByRole('link', { name: 'Contact', exact: true }).click();
+  await expect(page).toHaveURL(base + 'contact/');
+  const main = page.getByRole('main');
+  await expect(main.getByText(/Use our event planning checklist/)).toBeVisible();
+  for (const [label, path] of [
+    ['event planning checklist', 'organizers/#event-details'],
+    ['See volunteer requirements', 'volunteer/#before-you-apply'],
+    ['Explore ways to give', 'donate/'],
+    ['Learn about free peer support at an event', 'faq/#getting-support'],
+  ]) {
+    await expect(main.getByRole('link', { name: label })).toHaveAttribute('href', base + path);
+  }
+});
+
+test('event inquiries are separate from past recaps and volunteer training', async ({ page }) => {
+  await page.goto(base + 'events/');
+  const main = page.getByRole('main');
+  await expect(main.getByRole('link', { name: /Email about circles/ })).toHaveAttribute('href', /^mailto:.*integration%20circle/);
+  await expect(main.getByRole('link', { name: /Explore group training/ })).toHaveAttribute('href', base + 'training/');
+  await main.getByRole('link', { name: 'See more event recaps' }).click();
+  await expect(page).toHaveURL(base + 'news/#event-recaps');
+  await expect(page.locator('#event-recaps:target h2')).toBeInViewport();
+});
+
+test('enlarged navigation switches to a scrollable menu without overlapping the brand', async ({ page }) => {
+  for (const width of [320, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 640 });
+    await page.goto(base);
+    await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator('.desktop-links')).toBeHidden();
+    await expect(page.locator('.skip-link')).not.toBeInViewport();
+    const menu = page.locator('.mobile-menu');
+    await menu.locator('summary').click();
+    await expect(menu.getByRole('link', { name: 'Get support' })).toBeInViewport({ ratio: 1 });
+    const donate = menu.getByRole('link', { name: 'Donate' });
+    await donate.scrollIntoViewIfNeeded();
+    await expect(donate).toBeInViewport({ ratio: 1 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 1);
+  }
+});

@@ -43,7 +43,7 @@ const faqGroups: { id: string; title: string; intro?: string; faqs: FaqItem[] }[
   },
   {
     id: "scope-and-safety",
-    title: "Scope and safety",
+    title: "Services and safety",
     faqs: [
       {
         question: "What can SJS help with?",
@@ -156,7 +156,7 @@ const faqGroups: { id: string; title: string; intro?: string; faqs: FaqItem[] }[
           "Choose a quieter place that guests can find easily. It should provide privacy without leaving guests or volunteers isolated. Nearby water and bathrooms help; medical responders must be able to reach it."
       },
       {
-        question: "How does SJS reduce role confusion at events?",
+        question: "How do event teams know whom to call?",
         answer:
           "Before an event, a written plan helps everyone know whom to call, which radio or phone channels to use, when to ask for help, and which team takes over."
       }
@@ -232,6 +232,12 @@ const faqGroups: { id: string; title: string; intro?: string; faqs: FaqItem[] }[
           <section class="faq-group" aria-labelledby={group.id}>
             <h2 id={group.id}>{group.title}</h2>
             {group.intro && <p class="prose faq-group-intro">{group.intro}</p>}
+            {group.id === "getting-support" && (
+              <p class="prose faq-group-intro support-links">
+                <a href={withBase("/events/")}>Check event dates</a>
+                <a href={withBase("/resources/#support-lines")}>Find crisis and overdose support</a>
+              </p>
+            )}
             <div class="faq-list">
               {
                 group.faqs.map((item) => (
@@ -289,7 +295,8 @@ const faqGroups: { id: string; title: string; intro?: string; faqs: FaqItem[] }[
   .faq-shell {
     display: grid;
     gap: clamp(2rem, 5vw, 3rem);
-    grid-template-columns: minmax(0, 60rem);
+    grid-template-columns: minmax(0, 52rem);
+    justify-content: center;
   }
 
   .faq-group h2 {
@@ -298,7 +305,14 @@ const faqGroups: { id: string; title: string; intro?: string; faqs: FaqItem[] }[
   }
 
   .faq-group-intro {
-    margin: 0 0 1rem;
+    margin: 0 auto 1rem;
+  }
+
+  .support-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.5rem;
+    justify-content: center;
   }
 
   .faq-list {
@@ -363,12 +377,6 @@ const faqGroups: { id: string; title: string; intro?: string; faqs: FaqItem[] }[
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    justify-content: flex-end;
-  }
-
-  @media (max-width: 760px) {
-    .cta-actions {
-      justify-content: flex-start;
-    }
+    justify-content: center;
   }
 </style>

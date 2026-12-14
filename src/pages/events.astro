@@ -13,8 +13,8 @@ const eventTypes = [
     title: "Integration circles",
     status: "Inquiries welcome",
     text: "Reflect with a small group and practice grounding after a meaningful or difficult experience.",
-    href: "/contact/",
-    label: "Ask about circles"
+    href: `mailto:${site.email}?subject=SJS%20integration%20circle%20inquiry`,
+    label: "Email about circles"
   },
   {
     icon: "clipboard",
@@ -22,7 +22,7 @@ const eventTypes = [
     status: "Available by request",
     text: "Opioid overdose response (naloxone), CPR and peer support training for groups, organizations and communities.",
     href: "/training/",
-    label: "View training"
+    label: "Explore group training"
   },
   {
     icon: "home",
@@ -30,7 +30,7 @@ const eventTypes = [
     status: "Planned with organizers",
     text: "We staff a quiet sanctuary, share harm reduction information and coordinate with event teams. Fentanyl testing is available at some events.",
     href: "/organizers/",
-    label: "Plan outreach"
+    label: "Plan a sanctuary"
   }
 ];
 ---
@@ -47,7 +47,7 @@ const eventTypes = [
       <IconBadge name="calendar" />
       <div>
         <strong>No upcoming dates are confirmed</strong>
-        <p>We’ll post confirmed dates here.</p>
+        <p>Check back here or email us about a specific event.</p>
         <Button variant="ghost" size="sm" href={site.forms.contact}>Email for event updates</Button>
       </div>
     </div>
@@ -63,14 +63,15 @@ const eventTypes = [
         </div>
         <div class="button-row">
           <Button variant="ghost" href={featuredEvent.href}>Read the Cosmic Kinection recap</Button>
-          <Button variant="ghost" href="/news/">See more event recaps</Button>
+          <Button variant="ghost" href="/news/#event-recaps">See more event recaps</Button>
         </div>
       </article>
+      <h2 class="event-options">Programs you can ask about</h2>
       <div class="card-grid event-grid">
         {
           eventTypes.map((event) => (
             <Card icon={event.icon} class="service-card">
-              <h2>{event.title}</h2>
+              <h3>{event.title}</h3>
               <p class="service-status">{event.status}</p>
               <p>{event.text}</p>
               <a class="button button-ghost card-action" href={withBase(event.href)} aria-label={`${event.label}: ${event.title}`}>{event.label}</a>
@@ -100,6 +101,8 @@ const eventTypes = [
 </BaseLayout>
 
 <style>
+  .event-options { margin-top: var(--section-space-tight); }
+
   .event-grid {
     margin-top: 24px;
   }
@@ -108,7 +111,8 @@ const eventTypes = [
     align-items: center;
     display: flex;
     gap: 24px;
-    justify-content: space-between;
+    justify-content: center;
+    flex-wrap: wrap;
     padding: 24px;
   }
 
@@ -120,11 +124,13 @@ const eventTypes = [
   .field-event-card p:last-child {
     color: var(--muted);
     max-width: 62ch;
+    margin-inline: auto;
   }
 
   .empty-events {
-    align-items: flex-start;
-    display: flex;
+    justify-items: center;
+    margin-inline: auto;
+    display: grid;
     gap: 14px;
     max-width: 30rem;
   }
@@ -146,7 +152,7 @@ const eventTypes = [
     margin-bottom: 0.9rem;
   }
 
-  .event-grid h2 {
+  .event-grid h3 {
     font-size: 1.22rem;
     margin: 0 0 10px;
   }
@@ -169,12 +175,7 @@ const eventTypes = [
   }
 
   @media (max-width: 560px) {
-    .empty-events {
-      display: grid;
-    }
-
     .field-event-card {
-      align-items: flex-start;
       flex-direction: column;
     }
 

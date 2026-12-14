@@ -59,7 +59,8 @@ const showPhoto = photo && !compact;
   }
 
   .page-hero-grid {
-    align-items: start;
+    align-items: center;
+    justify-items: center;
     display: grid;
     gap: var(--pair-gap);
     grid-template-columns: minmax(0, 1fr);
@@ -98,7 +99,6 @@ const showPhoto = photo && !compact;
     }
 
     .page-hero-figure {
-      justify-self: end;
       width: min(100%, 34rem);
     }
   }
